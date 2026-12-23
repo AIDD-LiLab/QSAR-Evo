@@ -1,0 +1,1442 @@
+[
+  {
+    "id": "esol-d0a92d895d8a014d",
+    "smiles": "Cc1ccc(cc1)c2ccccc2",
+    "source_row": 236,
+    "compound": "4-Methylbiphenyl",
+    "split": "train",
+    "target": -4.62,
+    "features": {
+      "molecular_weight": 168.239,
+      "hbond_donors": 0,
+      "rings": 2,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-db70330fbd73c87c",
+    "smiles": "CC2(C)C1CCC(C)(C1)C2=O",
+    "source_row": 799,
+    "compound": "D-fenchone",
+    "split": "train",
+    "target": -1.85,
+    "features": {
+      "molecular_weight": 152.237,
+      "hbond_donors": 0,
+      "rings": 2,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 17.07
+    }
+  },
+  {
+    "id": "esol-bed5440da44f2f0e",
+    "smiles": "BrC(Br)(Br)Br",
+    "source_row": 724,
+    "compound": "Tetrabromomethane",
+    "split": "train",
+    "target": -3.14,
+    "features": {
+      "molecular_weight": 331.62699999999995,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-9021ef69faffdceb",
+    "smiles": "CCCC(C)CO",
+    "source_row": 897,
+    "compound": "2-Methylpentanol",
+    "split": "train",
+    "target": -1.11,
+    "features": {
+      "molecular_weight": 102.17699999999999,
+      "hbond_donors": 1,
+      "rings": 0,
+      "rotatable_bonds": 3,
+      "polar_surface_area": 20.23
+    }
+  },
+  {
+    "id": "esol-72b93948cad72955",
+    "smiles": "CCOP(=S)(OCC)Oc1nc(Cl)c(Cl)cc1Cl",
+    "source_row": 683,
+    "compound": "chlorpyrifos",
+    "split": "train",
+    "target": -5.67,
+    "features": {
+      "molecular_weight": 350.591,
+      "hbond_donors": 0,
+      "rings": 1,
+      "rotatable_bonds": 6,
+      "polar_surface_area": 40.58
+    }
+  },
+  {
+    "id": "esol-f0974e4552d17fd5",
+    "smiles": "CCCCCCCCCC(=O)OCC",
+    "source_row": 349,
+    "compound": "Ethyl decanoate",
+    "split": "train",
+    "target": -4.1,
+    "features": {
+      "molecular_weight": 200.32199999999997,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 9,
+      "polar_surface_area": 26.3
+    }
+  },
+  {
+    "id": "esol-2f2939caff2e93cf",
+    "smiles": "O=N(=O)c1cc(cc(c1)N(=O)=O)N(=O)=O",
+    "source_row": 494,
+    "compound": "1,3,5-Trinitrobenzene",
+    "split": "train",
+    "target": -2.89,
+    "features": {
+      "molecular_weight": 213.10499999999996,
+      "hbond_donors": 0,
+      "rings": 1,
+      "rotatable_bonds": 3,
+      "polar_surface_area": 129.42000000000002
+    }
+  },
+  {
+    "id": "esol-59ced1f44474f277",
+    "smiles": "CC(C)OC=O",
+    "source_row": 46,
+    "compound": "Isopropyl formate",
+    "split": "train",
+    "target": -0.63,
+    "features": {
+      "molecular_weight": 88.106,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 2,
+      "polar_surface_area": 26.3
+    }
+  },
+  {
+    "id": "esol-82860ae91f697f13",
+    "smiles": "CC(C)OC(=O)Nc1cccc(Cl)c1",
+    "source_row": 952,
+    "compound": "Chloropham",
+    "split": "train",
+    "target": -3.38,
+    "features": {
+      "molecular_weight": 213.66400000000002,
+      "hbond_donors": 1,
+      "rings": 1,
+      "rotatable_bonds": 2,
+      "polar_surface_area": 38.33
+    }
+  },
+  {
+    "id": "esol-3b1f46678e6674bb",
+    "smiles": "Cc3nnc4CN=C(c1ccccc1Cl)c2cc(Cl)ccc2n34",
+    "source_row": 250,
+    "compound": "Triazolam",
+    "split": "train",
+    "target": -4.09,
+    "features": {
+      "molecular_weight": 343.2170000000001,
+      "hbond_donors": 0,
+      "rings": 4,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 43.07
+    }
+  },
+  {
+    "id": "esol-5a91725d7b65db0e",
+    "smiles": "COP(=S)(OC)Oc1cc(Cl)c(I)cc1Cl",
+    "source_row": 160,
+    "compound": "Iodofenphos",
+    "split": "train",
+    "target": -6.62,
+    "features": {
+      "molecular_weight": 413,
+      "hbond_donors": 0,
+      "rings": 1,
+      "rotatable_bonds": 4,
+      "polar_surface_area": 27.69
+    }
+  },
+  {
+    "id": "esol-e14d4fb4919ad1e9",
+    "smiles": "Cc1cc(C)cc(O)c1",
+    "source_row": 878,
+    "compound": "3,5-Dimethylphenol",
+    "split": "train",
+    "target": -1.4,
+    "features": {
+      "molecular_weight": 122.16699999999997,
+      "hbond_donors": 1,
+      "rings": 1,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 20.23
+    }
+  },
+  {
+    "id": "esol-2fa0f9f777dba0ec",
+    "smiles": "CC34CCC1C(CC=C2CC(O)CCC12C)C3CCC4=O",
+    "source_row": 676,
+    "compound": "Prasterone",
+    "split": "train",
+    "target": -4.12,
+    "features": {
+      "molecular_weight": 288.43100000000004,
+      "hbond_donors": 1,
+      "rings": 4,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 37.3
+    }
+  },
+  {
+    "id": "esol-2a5ef43ae4f6d2d8",
+    "smiles": "CCCCC=O",
+    "source_row": 37,
+    "compound": "Valeraldehyde",
+    "split": "train",
+    "target": -0.85,
+    "features": {
+      "molecular_weight": 86.13399999999999,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 3,
+      "polar_surface_area": 17.07
+    }
+  },
+  {
+    "id": "esol-9c1347fc22e768b9",
+    "smiles": "CCCCCCCCCCCCCCCCCCCC",
+    "source_row": 1099,
+    "compound": "Eicosane",
+    "split": "train",
+    "target": -8.172,
+    "features": {
+      "molecular_weight": 282.5559999999999,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 17,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-d3349f46c0b4a00c",
+    "smiles": "CCCN(CCC)c1c(cc(cc1N(=O)=O)S(N)(=O)=O)N(=O)=O",
+    "source_row": 1035,
+    "compound": "oryzalin",
+    "split": "train",
+    "target": -5.16,
+    "features": {
+      "molecular_weight": 346.3650000000001,
+      "hbond_donors": 1,
+      "rings": 1,
+      "rotatable_bonds": 8,
+      "polar_surface_area": 149.67999999999998
+    }
+  },
+  {
+    "id": "esol-5bee75dfc4530c61",
+    "smiles": "Sc1ccccc1",
+    "source_row": 1046,
+    "compound": "Thiophenol ",
+    "split": "train",
+    "target": -2.12,
+    "features": {
+      "molecular_weight": 110.18099999999997,
+      "hbond_donors": 1,
+      "rings": 1,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-17b80bc751e1f35c",
+    "smiles": "CCCCC",
+    "source_row": 114,
+    "compound": "Pentane",
+    "split": "train",
+    "target": -3.18,
+    "features": {
+      "molecular_weight": 72.151,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 2,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-2c9fc2897294232c",
+    "smiles": "ClC(=C(Cl)Cl)Cl",
+    "source_row": 1007,
+    "compound": "Tetrachloroethylene",
+    "split": "train",
+    "target": -2.54,
+    "features": {
+      "molecular_weight": 165.834,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-1ee450200f22e51f",
+    "smiles": "CC1(C)C(C=C(Br)Br)C1C(=O)OC(C#N)c2cccc(Oc3ccccc3)c2",
+    "source_row": 274,
+    "compound": "Deltamethrin",
+    "split": "train",
+    "target": -8.402000000000001,
+    "features": {
+      "molecular_weight": 505.20600000000024,
+      "hbond_donors": 0,
+      "rings": 3,
+      "rotatable_bonds": 6,
+      "polar_surface_area": 59.32000000000001
+    }
+  },
+  {
+    "id": "esol-85cf371ab244051f",
+    "smiles": "CCCC#C",
+    "source_row": 788,
+    "compound": "1-Pentyne",
+    "split": "train",
+    "target": -1.64,
+    "features": {
+      "molecular_weight": 68.11899999999999,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-d9061a84ece90274",
+    "smiles": "O=C(Cn1ccnc1N(=O)=O)NCc2ccccc2",
+    "source_row": 66,
+    "compound": "Benznidazole",
+    "split": "train",
+    "target": -2.81,
+    "features": {
+      "molecular_weight": 260.253,
+      "hbond_donors": 1,
+      "rings": 2,
+      "rotatable_bonds": 5,
+      "polar_surface_area": 90.06
+    }
+  },
+  {
+    "id": "esol-42432e85e15a4ed0",
+    "smiles": "c1ccc2c(c1)ccc3ccccc32",
+    "source_row": 613,
+    "compound": "Phenanthrene",
+    "split": "train",
+    "target": -5.26,
+    "features": {
+      "molecular_weight": 178.23399999999998,
+      "hbond_donors": 0,
+      "rings": 3,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-c777b6a04e84c038",
+    "smiles": "Clc1ccc(cc1Cl)c2ccccc2",
+    "source_row": 399,
+    "compound": "3,4-PCB",
+    "split": "train",
+    "target": -6.39,
+    "features": {
+      "molecular_weight": 223.102,
+      "hbond_donors": 0,
+      "rings": 2,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-63f9ea64f25df579",
+    "smiles": "c1ccc(cc1)c2ccccc2",
+    "source_row": 872,
+    "compound": "Biphenyl",
+    "split": "train",
+    "target": -4.345,
+    "features": {
+      "molecular_weight": 154.21199999999996,
+      "hbond_donors": 0,
+      "rings": 2,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-b28bc2fd18b66eae",
+    "smiles": "CC1CC2C3CCC4=CC(=O)C=CC4(C)C3(F)C(O)CC2(C)C1(O)C(=O)CO",
+    "source_row": 617,
+    "compound": "Dexamethasone",
+    "split": "train",
+    "target": -3.59,
+    "features": {
+      "molecular_weight": 392.4670000000002,
+      "hbond_donors": 3,
+      "rings": 4,
+      "rotatable_bonds": 2,
+      "polar_surface_area": 94.83
+    }
+  },
+  {
+    "id": "esol-22cda689d6143e84",
+    "smiles": "Cc1cc2c3ccccc3ccc2c4ccccc14",
+    "source_row": 60,
+    "compound": "6-Methylchrysene",
+    "split": "train",
+    "target": -6.57,
+    "features": {
+      "molecular_weight": 242.321,
+      "hbond_donors": 0,
+      "rings": 4,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-506c4bbe8ff9dd24",
+    "smiles": "CCCCC=C",
+    "source_row": 947,
+    "compound": "1-Hexene",
+    "split": "train",
+    "target": -3.23,
+    "features": {
+      "molecular_weight": 84.16199999999999,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 3,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-5ad447c8d94e169a",
+    "smiles": "CCOP(=S)(OCC)SCCSCC",
+    "source_row": 962,
+    "compound": "Disulfoton",
+    "split": "train",
+    "target": -4.23,
+    "features": {
+      "molecular_weight": 274.413,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 9,
+      "polar_surface_area": 18.46
+    }
+  },
+  {
+    "id": "esol-7de06586755516d0",
+    "smiles": "ClCC(Cl)Cl",
+    "source_row": 280,
+    "compound": "1,1,2-Trichloroethane",
+    "split": "train",
+    "target": -1.48,
+    "features": {
+      "molecular_weight": 133.405,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-7b33e3bd1dc21aa6",
+    "smiles": "Cc3ccnc4N(C1CC1)c2ncccc2C(=O)Nc34",
+    "source_row": 227,
+    "compound": "nevirapine",
+    "split": "train",
+    "target": -3.19,
+    "features": {
+      "molecular_weight": 266.30400000000003,
+      "hbond_donors": 1,
+      "rings": 4,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 58.120000000000005
+    }
+  },
+  {
+    "id": "esol-ad7b2640d4b76a6a",
+    "smiles": "CC(C)I",
+    "source_row": 974,
+    "compound": "2-Iodopropane",
+    "split": "train",
+    "target": -2.09,
+    "features": {
+      "molecular_weight": 169.993,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-12469bc628e8b816",
+    "smiles": "Cc1ncc(N(=O)=O)n1CCO",
+    "source_row": 705,
+    "compound": "Metronidazole",
+    "split": "train",
+    "target": -1.22,
+    "features": {
+      "molecular_weight": 171.15599999999998,
+      "hbond_donors": 1,
+      "rings": 1,
+      "rotatable_bonds": 3,
+      "polar_surface_area": 81.19
+    }
+  },
+  {
+    "id": "esol-b11b52dd00ed4156",
+    "smiles": "CC1CC2C3CCC(O)(C(=O)C)C3(C)CC(O)C2(F)C4(C)C=CC(=O)C=C14",
+    "source_row": 1072,
+    "compound": "Fluoromethalone",
+    "split": "train",
+    "target": -4.099,
+    "features": {
+      "molecular_weight": 376.46800000000013,
+      "hbond_donors": 2,
+      "rings": 4,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 74.6
+    }
+  },
+  {
+    "id": "esol-e84173d7fd3db230",
+    "smiles": "O=C3CN=C(c1ccccc1)c2cc(ccc2N3)N(=O)=O",
+    "source_row": 629,
+    "compound": "Nitrazepam",
+    "split": "train",
+    "target": -3.7960000000000003,
+    "features": {
+      "molecular_weight": 281.271,
+      "hbond_donors": 1,
+      "rings": 3,
+      "rotatable_bonds": 2,
+      "polar_surface_area": 84.6
+    }
+  },
+  {
+    "id": "esol-c3d8f57983215d74",
+    "smiles": "CCCCCCC#C",
+    "source_row": 52,
+    "compound": "1-Octyne ",
+    "split": "train",
+    "target": -3.66,
+    "features": {
+      "molecular_weight": 110.19999999999999,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 4,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-d3f47de7c849e7f9",
+    "smiles": "C1C(O)CCC2(C)CC3CCC4(C)C5(C)CC6OCC(C)CC6OC5CC4C3C=C21",
+    "source_row": 190,
+    "compound": "Diosgenin",
+    "split": "train",
+    "target": -7.32,
+    "features": {
+      "molecular_weight": 414.63000000000017,
+      "hbond_donors": 1,
+      "rings": 6,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 38.69
+    }
+  },
+  {
+    "id": "esol-c29b773a9f2a7bed",
+    "smiles": "CCOP(=S)(OCC)Oc1nc(Cl)n(n1)C(C)C",
+    "source_row": 228,
+    "compound": "Isazofos",
+    "split": "train",
+    "target": -3.658,
+    "features": {
+      "molecular_weight": 313.747,
+      "hbond_donors": 0,
+      "rings": 1,
+      "rotatable_bonds": 7,
+      "polar_surface_area": 58.4
+    }
+  },
+  {
+    "id": "esol-973928e4346ddc52",
+    "smiles": "CCCC1C(=O)N3N(C1=O)c2cc(C)ccc2N=C3N(C)C",
+    "source_row": 747,
+    "compound": "Apazone",
+    "split": "train",
+    "target": -3.5380000000000003,
+    "features": {
+      "molecular_weight": 300.3620000000001,
+      "hbond_donors": 0,
+      "rings": 3,
+      "rotatable_bonds": 2,
+      "polar_surface_area": 56.220000000000006
+    }
+  },
+  {
+    "id": "esol-c25007721662c535",
+    "smiles": "Clc2c(Cl)c(Cl)c(c1ccccc1)c(Cl)c2Cl",
+    "source_row": 588,
+    "compound": "2,3,4,5,6-PCB",
+    "split": "train",
+    "target": -7.92,
+    "features": {
+      "molecular_weight": 326.437,
+      "hbond_donors": 0,
+      "rings": 2,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-a8daf8c5800683ab",
+    "smiles": "c1ccc2ncccc2c1",
+    "source_row": 659,
+    "compound": "Quinoline",
+    "split": "train",
+    "target": -1.3,
+    "features": {
+      "molecular_weight": 129.16199999999998,
+      "hbond_donors": 0,
+      "rings": 2,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 12.89
+    }
+  },
+  {
+    "id": "esol-43d2ea264ab84d6f",
+    "smiles": "ClC(Cl)C(Cl)(Cl)SN2C(=O)C1CC=CCC1C2=O",
+    "source_row": 424,
+    "compound": "captafol",
+    "split": "train",
+    "target": -5.4,
+    "features": {
+      "molecular_weight": 349.06600000000014,
+      "hbond_donors": 0,
+      "rings": 2,
+      "rotatable_bonds": 3,
+      "polar_surface_area": 37.38
+    }
+  },
+  {
+    "id": "esol-060c65f577a9169b",
+    "smiles": "BrCCBr",
+    "source_row": 1014,
+    "compound": "1,2-Dibromoethane",
+    "split": "train",
+    "target": -1.68,
+    "features": {
+      "molecular_weight": 187.862,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-f3d4f0098647f8cb",
+    "smiles": "CC(=O)Nc1nnc(s1)S(N)(=O)=O",
+    "source_row": 414,
+    "compound": "acetazolamide",
+    "split": "train",
+    "target": -2.36,
+    "features": {
+      "molecular_weight": 222.251,
+      "hbond_donors": 2,
+      "rings": 1,
+      "rotatable_bonds": 2,
+      "polar_surface_area": 115.03999999999999
+    }
+  },
+  {
+    "id": "esol-d5043cf80d5d9761",
+    "smiles": "CCCCOC=O",
+    "source_row": 577,
+    "compound": "Butyl acetate",
+    "split": "train",
+    "target": -1.37,
+    "features": {
+      "molecular_weight": 102.13299999999998,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 4,
+      "polar_surface_area": 26.3
+    }
+  },
+  {
+    "id": "esol-cf53188314d8db37",
+    "smiles": "CC(C)C(C)C",
+    "source_row": 668,
+    "compound": "2,3-Dimethylbutane",
+    "split": "train",
+    "target": -3.65,
+    "features": {
+      "molecular_weight": 86.178,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-126a7626239e3950",
+    "smiles": "Nc1cccc(c1)N(=O)=O",
+    "source_row": 621,
+    "compound": "m-Nitroaniline",
+    "split": "train",
+    "target": -2.19,
+    "features": {
+      "molecular_weight": 138.126,
+      "hbond_donors": 1,
+      "rings": 1,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 69.16
+    }
+  },
+  {
+    "id": "esol-ea844d76d3339573",
+    "smiles": "CCCCCC",
+    "source_row": 861,
+    "compound": "Hexane ",
+    "split": "train",
+    "target": -3.84,
+    "features": {
+      "molecular_weight": 86.178,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 3,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-8ce9762ec3a1362b",
+    "smiles": "Clc1ccc(Cl)c(c1)c2cc(Cl)c(Cl)c(Cl)c2Cl",
+    "source_row": 670,
+    "compound": "2,2',3,4,5,5'-PCB",
+    "split": "train",
+    "target": -7.68,
+    "features": {
+      "molecular_weight": 360.88200000000006,
+      "hbond_donors": 0,
+      "rings": 2,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-da855ca4ab8cf76c",
+    "smiles": "CC2Cc1ccccc1N2NC(=O)c3ccc(Cl)c(c3)S(N)(=O)=O",
+    "source_row": 345,
+    "compound": "Indapamide",
+    "split": "train",
+    "target": -3.5860000000000003,
+    "features": {
+      "molecular_weight": 365.84200000000004,
+      "hbond_donors": 2,
+      "rings": 3,
+      "rotatable_bonds": 3,
+      "polar_surface_area": 92.5
+    }
+  },
+  {
+    "id": "esol-8829af0c7b7c242b",
+    "smiles": "CCC(C)(C)CO",
+    "source_row": 329,
+    "compound": "2,2-Dimethyl-1-butanol",
+    "split": "train",
+    "target": -1.04,
+    "features": {
+      "molecular_weight": 102.17699999999998,
+      "hbond_donors": 1,
+      "rings": 0,
+      "rotatable_bonds": 2,
+      "polar_surface_area": 20.23
+    }
+  },
+  {
+    "id": "esol-4dd596eb04fc7077",
+    "smiles": "Cn1cnc2n(C)c(=O)[nH]c(=O)c12",
+    "source_row": 117,
+    "compound": "theobromine",
+    "split": "train",
+    "target": -2.523,
+    "features": {
+      "molecular_weight": 180.16699999999997,
+      "hbond_donors": 1,
+      "rings": 2,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 72.68
+    }
+  },
+  {
+    "id": "esol-f2ef24d8a92c71b2",
+    "smiles": "CCOCC",
+    "source_row": 833,
+    "compound": "Diethyl ether ",
+    "split": "train",
+    "target": -0.09,
+    "features": {
+      "molecular_weight": 74.123,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 2,
+      "polar_surface_area": 9.23
+    }
+  },
+  {
+    "id": "esol-b193b41ad1b145bd",
+    "smiles": "COC(=O)c1ccc(O)cc1",
+    "source_row": 536,
+    "compound": "Methylparaben",
+    "split": "train",
+    "target": -1.827,
+    "features": {
+      "molecular_weight": 152.149,
+      "hbond_donors": 1,
+      "rings": 1,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 46.53
+    }
+  },
+  {
+    "id": "esol-69fb8ceaabf5e42f",
+    "smiles": "CN1CC(O)N(C1=O)c2nnc(s2)C(C)(C)C",
+    "source_row": 372,
+    "compound": "Buthidazole",
+    "split": "train",
+    "target": -1.8769999999999998,
+    "features": {
+      "molecular_weight": 256.33099999999996,
+      "hbond_donors": 1,
+      "rings": 2,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 69.56
+    }
+  },
+  {
+    "id": "esol-ffbe7e7d52d86961",
+    "smiles": "Nc3nc(N)c2nc(c1ccccc1)c(N)nc2n3",
+    "source_row": 381,
+    "compound": "Triamterene",
+    "split": "train",
+    "target": -2.404,
+    "features": {
+      "molecular_weight": 253.26900000000003,
+      "hbond_donors": 3,
+      "rings": 3,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 129.62
+    }
+  },
+  {
+    "id": "esol-88661e68b4a234cd",
+    "smiles": "Nc1ccc(O)cc1",
+    "source_row": 65,
+    "compound": "p-Aminophenol",
+    "split": "train",
+    "target": -0.8,
+    "features": {
+      "molecular_weight": 109.12799999999999,
+      "hbond_donors": 2,
+      "rings": 1,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 46.25
+    }
+  },
+  {
+    "id": "esol-d8204162d9040136",
+    "smiles": "CCN2c1cc(N(C)C)cc(C)c1NC(=O)c3cccnc23",
+    "source_row": 725,
+    "compound": "RTI 22",
+    "split": "train",
+    "target": -4.871,
+    "features": {
+      "molecular_weight": 296.374,
+      "hbond_donors": 1,
+      "rings": 3,
+      "rotatable_bonds": 2,
+      "polar_surface_area": 48.47
+    }
+  },
+  {
+    "id": "esol-cf1717de55f8ee51",
+    "smiles": "CCCCc1c(C)nc(nc1O)N(C)C",
+    "source_row": 128,
+    "compound": "dimethirimol",
+    "split": "train",
+    "target": -2.24,
+    "features": {
+      "molecular_weight": 209.29299999999998,
+      "hbond_donors": 1,
+      "rings": 1,
+      "rotatable_bonds": 4,
+      "polar_surface_area": 49.25000000000001
+    }
+  },
+  {
+    "id": "esol-146efcde72d4adf4",
+    "smiles": "CC(=O)OCC(=O)C3(O)CCC4C2CCC1=CC(=O)CCC1(C)C2C(=O)CC34C",
+    "source_row": 704,
+    "compound": "cortisone acetate",
+    "split": "train",
+    "target": -4.21,
+    "features": {
+      "molecular_weight": 402.48700000000025,
+      "hbond_donors": 1,
+      "rings": 4,
+      "rotatable_bonds": 3,
+      "polar_surface_area": 97.74000000000001
+    }
+  },
+  {
+    "id": "esol-e643b694c546581d",
+    "smiles": "Cc1c(C)c2c3ccccc3ccc2c4ccccc14",
+    "source_row": 852,
+    "compound": "5,6-Dimethylchrysene",
+    "split": "train",
+    "target": -7.01,
+    "features": {
+      "molecular_weight": 256.348,
+      "hbond_donors": 0,
+      "rings": 4,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-dd5186089b03d1b4",
+    "smiles": "CC1=C(SCCO1)C(=O)Nc2ccccc2",
+    "source_row": 402,
+    "compound": "Carboxin",
+    "split": "train",
+    "target": -3.14,
+    "features": {
+      "molecular_weight": 235.30800000000002,
+      "hbond_donors": 1,
+      "rings": 2,
+      "rotatable_bonds": 2,
+      "polar_surface_area": 38.33
+    }
+  },
+  {
+    "id": "esol-eab38579ca73d716",
+    "smiles": "NS(=O)(=O)c2cc1c(N=CNS1(=O)=O)cc2Cl",
+    "source_row": 890,
+    "compound": "chlorothiazide",
+    "split": "train",
+    "target": -3.05,
+    "features": {
+      "molecular_weight": 295.72900000000004,
+      "hbond_donors": 2,
+      "rings": 2,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 118.69
+    }
+  },
+  {
+    "id": "esol-55fc75b22918c4db",
+    "smiles": "CCCCCCCCCC(C)O",
+    "source_row": 21,
+    "compound": "2-Undecanol",
+    "split": "train",
+    "target": -2.94,
+    "features": {
+      "molecular_weight": 172.312,
+      "hbond_donors": 1,
+      "rings": 0,
+      "rotatable_bonds": 8,
+      "polar_surface_area": 20.23
+    }
+  },
+  {
+    "id": "esol-d0e8ca8104f29a3d",
+    "smiles": "OCC(O)C2OC1OC(OC1C2O)C(Cl)(Cl)Cl",
+    "source_row": 383,
+    "compound": "chloralose",
+    "split": "train",
+    "target": -1.84,
+    "features": {
+      "molecular_weight": 309.529,
+      "hbond_donors": 3,
+      "rings": 2,
+      "rotatable_bonds": 2,
+      "polar_surface_area": 88.38000000000001
+    }
+  },
+  {
+    "id": "esol-e8162b65072ddaa7",
+    "smiles": "CCC=O",
+    "source_row": 772,
+    "compound": "Propionaldehyde",
+    "split": "train",
+    "target": 0.58,
+    "features": {
+      "molecular_weight": 58.08,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 17.07
+    }
+  },
+  {
+    "id": "esol-5ac94d02c5e3f125",
+    "smiles": "ClC(Cl)C(c1ccc(Cl)cc1)c2ccccc2Cl",
+    "source_row": 674,
+    "compound": "O,P'-DDD",
+    "split": "train",
+    "target": -6.51,
+    "features": {
+      "molecular_weight": 320.04600000000005,
+      "hbond_donors": 0,
+      "rings": 2,
+      "rotatable_bonds": 3,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-188a599d74416a70",
+    "smiles": "ClCc1ccccc1",
+    "source_row": 357,
+    "compound": "Benzylchloride",
+    "split": "train",
+    "target": -2.39,
+    "features": {
+      "molecular_weight": 126.58599999999996,
+      "hbond_donors": 0,
+      "rings": 1,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-7b6a5cef1d7aa770",
+    "smiles": "ClC1=C(Cl)C2(Cl)C3C4CC(C=C4)C3C1(Cl)C2(Cl)Cl",
+    "source_row": 416,
+    "compound": "Aldrin",
+    "split": "train",
+    "target": -6.307,
+    "features": {
+      "molecular_weight": 364.914,
+      "hbond_donors": 0,
+      "rings": 4,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-775308ce42296545",
+    "smiles": "c1ccccc1O",
+    "source_row": 115,
+    "compound": "Phenol",
+    "split": "train",
+    "target": 0,
+    "features": {
+      "molecular_weight": 94.11299999999999,
+      "hbond_donors": 1,
+      "rings": 1,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 20.23
+    }
+  },
+  {
+    "id": "esol-0d65ca26ef2742a2",
+    "smiles": "CCCC(C)C",
+    "source_row": 480,
+    "compound": "2-Methylpentane",
+    "split": "train",
+    "target": -3.74,
+    "features": {
+      "molecular_weight": 86.178,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 2,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-77d8a2691cabdc2e",
+    "smiles": "COC(=O)c1cccnc1",
+    "source_row": 862,
+    "compound": "methyl nicotinate",
+    "split": "train",
+    "target": -0.46,
+    "features": {
+      "molecular_weight": 137.138,
+      "hbond_donors": 0,
+      "rings": 1,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 39.19
+    }
+  },
+  {
+    "id": "esol-4fe0beb218e76d24",
+    "smiles": "Clc1ccc(Cl)c(Cl)c1",
+    "source_row": 249,
+    "compound": "1,2,4-Trichlorobenzene",
+    "split": "test",
+    "target": -3.59,
+    "features": {
+      "molecular_weight": 181.449,
+      "hbond_donors": 0,
+      "rings": 1,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-2150e4733a4f7c55",
+    "smiles": "CCOP(=S)(OCC)ON=C(C#N)c1ccccc1",
+    "source_row": 205,
+    "compound": "Phoxim",
+    "split": "test",
+    "target": -4.862,
+    "features": {
+      "molecular_weight": 298.304,
+      "hbond_donors": 0,
+      "rings": 1,
+      "rotatable_bonds": 7,
+      "polar_surface_area": 63.839999999999996
+    }
+  },
+  {
+    "id": "esol-70fa5f684ffd68eb",
+    "smiles": "COc1ccccc1N(=O)=O",
+    "source_row": 675,
+    "compound": "o-Nitroanisole",
+    "split": "test",
+    "target": -1.96,
+    "features": {
+      "molecular_weight": 153.13699999999997,
+      "hbond_donors": 0,
+      "rings": 1,
+      "rotatable_bonds": 2,
+      "polar_surface_area": 52.37
+    }
+  },
+  {
+    "id": "esol-868209e436803448",
+    "smiles": "Clc1ccc(cc1)c2c(Cl)cccc2Cl",
+    "source_row": 964,
+    "compound": "2,4,6-PCB",
+    "split": "test",
+    "target": -6.14,
+    "features": {
+      "molecular_weight": 257.547,
+      "hbond_donors": 0,
+      "rings": 2,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-366408ba18fef2bb",
+    "smiles": "CCCCCCc1ccccc1",
+    "source_row": 120,
+    "compound": "Hexylbenzene ",
+    "split": "test",
+    "target": -5.21,
+    "features": {
+      "molecular_weight": 162.276,
+      "hbond_donors": 0,
+      "rings": 1,
+      "rotatable_bonds": 5,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-629c7410c9977c9f",
+    "smiles": "Clc1cc(Cl)c(Cl)c(Cl)c1Cl",
+    "source_row": 124,
+    "compound": "Pentachlorobenzene",
+    "split": "test",
+    "target": -5.65,
+    "features": {
+      "molecular_weight": 250.339,
+      "hbond_donors": 0,
+      "rings": 1,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-f8dbac824461977b",
+    "smiles": "COP(=O)(OC)OC(=CCl)c1cc(Cl)c(Cl)cc1Cl",
+    "source_row": 1129,
+    "compound": "Stirofos",
+    "split": "test",
+    "target": -4.522,
+    "features": {
+      "molecular_weight": 365.96400000000006,
+      "hbond_donors": 0,
+      "rings": 1,
+      "rotatable_bonds": 5,
+      "polar_surface_area": 44.760000000000005
+    }
+  },
+  {
+    "id": "esol-77a18c8fed28f29e",
+    "smiles": "CCC(=O)Nc1ccc(Cl)c(Cl)c1",
+    "source_row": 380,
+    "compound": "Propanil",
+    "split": "test",
+    "target": -3,
+    "features": {
+      "molecular_weight": 218.08299999999997,
+      "hbond_donors": 1,
+      "rings": 1,
+      "rotatable_bonds": 2,
+      "polar_surface_area": 29.1
+    }
+  },
+  {
+    "id": "esol-16829c8220005c11",
+    "smiles": "CCOC=C",
+    "source_row": 507,
+    "compound": "Ethyl vinyl ether",
+    "split": "test",
+    "target": -0.85,
+    "features": {
+      "molecular_weight": 72.10700000000001,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 2,
+      "polar_surface_area": 9.23
+    }
+  },
+  {
+    "id": "esol-3cd67f869c68388a",
+    "smiles": "Oc1ccc(cc1)C2(OC(=O)c3ccccc23)c4ccc(O)cc4",
+    "source_row": 646,
+    "compound": "phenolphthalein",
+    "split": "test",
+    "target": -2.9,
+    "features": {
+      "molecular_weight": 318.32800000000003,
+      "hbond_donors": 2,
+      "rings": 4,
+      "rotatable_bonds": 2,
+      "polar_surface_area": 66.76
+    }
+  },
+  {
+    "id": "esol-f3e9d0872f22020b",
+    "smiles": "CCOP(=S)(OCC)SCSCC",
+    "source_row": 24,
+    "compound": "Phorate",
+    "split": "test",
+    "target": -4.11,
+    "features": {
+      "molecular_weight": 260.38599999999997,
+      "hbond_donors": 0,
+      "rings": 0,
+      "rotatable_bonds": 8,
+      "polar_surface_area": 18.46
+    }
+  },
+  {
+    "id": "esol-6c7c1fed8bced92a",
+    "smiles": "Cc1c(cccc1N(=O)=O)N(=O)=O",
+    "source_row": 421,
+    "compound": "2,6-Dinitrotoluene",
+    "split": "test",
+    "target": -3,
+    "features": {
+      "molecular_weight": 182.135,
+      "hbond_donors": 0,
+      "rings": 1,
+      "rotatable_bonds": 2,
+      "polar_surface_area": 86.28
+    }
+  },
+  {
+    "id": "esol-6fece29103732c6b",
+    "smiles": "CCOc1ccc(cc1)C(C)(C)COCc3cccc(Oc2ccccc2)c3",
+    "source_row": 183,
+    "compound": "Etofenprox",
+    "split": "test",
+    "target": -8.6,
+    "features": {
+      "molecular_weight": 376.49600000000004,
+      "hbond_donors": 0,
+      "rings": 3,
+      "rotatable_bonds": 9,
+      "polar_surface_area": 27.69
+    }
+  },
+  {
+    "id": "esol-8c15a1ca83578e93",
+    "smiles": "O=Cc1ccccc1",
+    "source_row": 529,
+    "compound": "Benzaldehyde",
+    "split": "test",
+    "target": -1.19,
+    "features": {
+      "molecular_weight": 106.12399999999997,
+      "hbond_donors": 0,
+      "rings": 1,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 17.07
+    }
+  },
+  {
+    "id": "esol-67443ed9d0a93a23",
+    "smiles": "c1ccc(cc1)c2ccc(cc2)c3ccccc3",
+    "source_row": 581,
+    "compound": "p-terphenyl",
+    "split": "test",
+    "target": -7.11,
+    "features": {
+      "molecular_weight": 230.31,
+      "hbond_donors": 0,
+      "rings": 3,
+      "rotatable_bonds": 2,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-fc16bbb781f3ef29",
+    "smiles": "NC(=O)NC1NC(=O)NC1=O",
+    "source_row": 450,
+    "compound": "allantoin",
+    "split": "test",
+    "target": -1.6,
+    "features": {
+      "molecular_weight": 158.117,
+      "hbond_donors": 4,
+      "rings": 1,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 113.32
+    }
+  },
+  {
+    "id": "esol-f3096c440b010109",
+    "smiles": "COc1ccccc1O",
+    "source_row": 682,
+    "compound": "Guaiacol",
+    "split": "test",
+    "target": -1.96,
+    "features": {
+      "molecular_weight": 124.13899999999997,
+      "hbond_donors": 1,
+      "rings": 1,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 29.46
+    }
+  },
+  {
+    "id": "esol-9f865299c6b4f480",
+    "smiles": "CCCN(CCC)c1c(cc(cc1N(=O)=O)C(F)(F)F)N(=O)=O",
+    "source_row": 984,
+    "compound": "Trifluralin",
+    "split": "test",
+    "target": -5.68,
+    "features": {
+      "molecular_weight": 335.28200000000004,
+      "hbond_donors": 0,
+      "rings": 1,
+      "rotatable_bonds": 7,
+      "polar_surface_area": 89.51999999999998
+    }
+  },
+  {
+    "id": "esol-c1a0e3857517cb73",
+    "smiles": "c1cc2ccc3ccc4ccc5ccc6ccc1c7c2c3c4c5c67",
+    "source_row": 720,
+    "compound": "Coronene",
+    "split": "test",
+    "target": -9.332,
+    "features": {
+      "molecular_weight": 300.36000000000007,
+      "hbond_donors": 0,
+      "rings": 7,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 0
+    }
+  },
+  {
+    "id": "esol-82f93afec1b06e41",
+    "smiles": "CC(C)(C)C(=O)C(Oc1ccc(Cl)cc1)n2cncn2",
+    "source_row": 1108,
+    "compound": "Triadimefon",
+    "split": "test",
+    "target": -3.61,
+    "features": {
+      "molecular_weight": 293.754,
+      "hbond_donors": 0,
+      "rings": 2,
+      "rotatable_bonds": 4,
+      "polar_surface_area": 57.010000000000005
+    }
+  },
+  {
+    "id": "esol-e0ce5413e2009487",
+    "smiles": "O=C1N(COC(=O)CCCCC)C(=O)C(N1)(c2ccccc2)c3ccccc3",
+    "source_row": 78,
+    "compound": "3-Hexanoyloxymethylphenyltoin",
+    "split": "test",
+    "target": -5.886,
+    "features": {
+      "molecular_weight": 380.444,
+      "hbond_donors": 1,
+      "rings": 3,
+      "rotatable_bonds": 8,
+      "polar_surface_area": 75.71
+    }
+  },
+  {
+    "id": "esol-108eb634e2dcde0e",
+    "smiles": "CCCC(O)C=C",
+    "source_row": 923,
+    "compound": "1-Hexene-3-ol",
+    "split": "test",
+    "target": -0.59,
+    "features": {
+      "molecular_weight": 100.16099999999999,
+      "hbond_donors": 1,
+      "rings": 0,
+      "rotatable_bonds": 3,
+      "polar_surface_area": 20.23
+    }
+  },
+  {
+    "id": "esol-92fc6461e48235d2",
+    "smiles": "O=C1NC(=O)C(=O)N1",
+    "source_row": 1117,
+    "compound": "parabanic acid",
+    "split": "test",
+    "target": -0.4,
+    "features": {
+      "molecular_weight": 114.05999999999999,
+      "hbond_donors": 2,
+      "rings": 1,
+      "rotatable_bonds": 0,
+      "polar_surface_area": 75.27
+    }
+  },
+  {
+    "id": "esol-171bee9b9116f1dd",
+    "smiles": "CCN2c1nc(Cl)ccc1N(C)C(=O)c3cccnc23",
+    "source_row": 953,
+    "compound": "RTI 12",
+    "split": "test",
+    "target": -4.114,
+    "features": {
+      "molecular_weight": 288.73800000000006,
+      "hbond_donors": 0,
+      "rings": 3,
+      "rotatable_bonds": 1,
+      "polar_surface_area": 49.330000000000005
+    }
+  }
+]

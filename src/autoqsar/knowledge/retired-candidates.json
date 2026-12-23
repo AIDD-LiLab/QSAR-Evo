@@ -1,0 +1,409 @@
+[
+  {
+    "id": "candidate-conformer-representation",
+    "kind": "knowledge",
+    "title": "3D geometry and conformational ensembles",
+    "summary": "Consider 3D information when spatial shape, stereochemical relationships or conformational variation may matter. Distinguish free-molecule ensembles from conformations in a particular environment, and match representation and aggregation to the prediction setting.",
+    "tags": [
+      "model-candidate",
+      "modeling",
+      "modality",
+      "representation",
+      "3d",
+      "conformer"
+    ],
+    "whenToUse": [
+      "A 2D control is available, structures have reasonable coverage and quality control, and a specific geometric-information hypothesis can be stated."
+    ],
+    "limitations": [
+      "Generated conformers are not experimental structures; coverage, energy approximations and structure failures can introduce systematic bias.",
+      "More conformers or a more complex geometric model do not automatically add useful information; include generation and prediction costs."
+    ],
+    "sources": [],
+    "recipe": {
+      "purpose": "Turn the direction into a minimal controlled test for the current task.",
+      "inputs": [
+        "Structures, generation or acquisition rules, coverage and failure records, and matched 2D control results."
+      ],
+      "steps": [
+        "State which errors call for spatial information and check stereochemistry, conformational coverage and prediction-time availability.",
+        "Add geometry under comparable data and selection budgets, separating representation effects from conformer aggregation.",
+        "Assess conformer perturbations, failed samples and cost; simplify or stop if gains depend on unstable structures or do not support the hypothesis."
+      ],
+      "outputs": [
+        "Evidence of geometric-information value, structural sensitivity and applicability."
+      ],
+      "executesTraining": false
+    }
+  },
+  {
+    "id": "candidate-binding-pose-representation",
+    "kind": "knowledge",
+    "title": "Target and assay context",
+    "summary": "A molecule's response can vary with the target, assay or environment. Use reliable context available at prediction time to test whether it explains differences that molecular structure alone cannot distinguish.",
+    "tags": [
+      "model-candidate",
+      "modeling",
+      "modality",
+      "context",
+      "target",
+      "assay"
+    ],
+    "whenToUse": [
+      "Data span targets, assay conditions or environments with adequate contextual coverage, and the intended setting supplies the same information."
+    ],
+    "limitations": [
+      "Target or batch identifiers may become source shortcuts; recognizing an assay source is not evidence of mechanistic learning.",
+      "Context containing the target label itself, derived from that label, or unavailable at the intended prediction time cannot serve as routine predictive input."
+    ],
+    "sources": [],
+    "recipe": {
+      "purpose": "Turn the direction into a minimal controlled test for the current task.",
+      "inputs": [
+        "Molecule–context mappings, label and unit definitions, contextual coverage and the intended use setting."
+      ],
+      "steps": [
+        "Define whether prediction targets one condition or responses across conditions, checking context provenance and availability timing.",
+        "Compare molecule-only inputs with added context, evaluating changes across molecules, contexts or both according to the research goal.",
+        "Inspect errors and coverage by context; revise or stop if gains rely on batch shortcuts or context is unavailable in the target setting."
+      ],
+      "outputs": [
+        "Supported context scope, condition-specific results and unavailable-use settings."
+      ],
+      "executesTraining": false
+    }
+  },
+  {
+    "id": "candidate-frozen-embedding-svr",
+    "kind": "knowledge",
+    "title": "Task adaptation of pretrained representations",
+    "summary": "Treat an existing representation as a testable transfer starting point. Choose frozen use, bounded adaptation or broader updates according to task mismatch, labeled data and budget. Assess the representation source separately from adaptation, without tying it to one predictor.",
+    "tags": [
+      "model-candidate",
+      "modeling",
+      "representation",
+      "training",
+      "transfer",
+      "pretraining"
+    ],
+    "whenToUse": [
+      "A pretrained representation has compatible inputs and clear usage conditions, with enough target-task data to assess transfer and overfitting."
+    ],
+    "limitations": [
+      "Pretraining overlap, task mismatch and inconsistent preprocessing affect interpretation; model size is not evidence of useful transfer.",
+      "Adaptation adds selection freedom and compute cost, and limited data may produce negative transfer or instability."
+    ],
+    "sources": [],
+    "recipe": {
+      "purpose": "Turn the direction into a minimal controlled test for the current task.",
+      "inputs": [
+        "Representation input specifications, pretraining scope, target-task data, a simple control and an adaptation budget."
+      ],
+      "steps": [
+        "Check preprocessing, pretraining scope and endpoint mismatch, and state the transfer bottleneck to address.",
+        "Establish a frozen-representation control, then compare one adaptation mechanism under a bounded budget without replacing every component at once.",
+        "Check effects across sample sizes, repeated fits and the target distribution; retain frozen use or a simpler option, or stop that adaptation route if it lacks credible incremental value."
+      ],
+      "outputs": [
+        "Separate evidence for representation transfer and adaptation, with cost and data scope."
+      ],
+      "executesTraining": false
+    }
+  },
+  {
+    "id": "candidate-gated-multimodal-mlp",
+    "kind": "knowledge",
+    "title": "Multimodal fusion and missing-modality handling",
+    "summary": "Modalities can add complementary information, duplicate signals or encode data-source clues. Choose feature-, representation- or decision-level fusion according to alignment, noise, missingness and prediction-time availability, and test the fusion mechanism separately.",
+    "tags": [
+      "model-candidate",
+      "modeling",
+      "modality",
+      "fusion",
+      "training",
+      "missingness"
+    ],
+    "whenToUse": [
+      "At least two input families can be aligned, with a stated error hypothesis for the added modality and realistic missingness patterns."
+    ],
+    "limitations": [
+      "Evaluating only complete cases can introduce selection bias; missingness itself may encode labels or sources.",
+      "Single-modality scores or representation differences do not establish fusion value; complex fusion may conceal a weak modality."
+    ],
+    "sources": [],
+    "recipe": {
+      "purpose": "Turn the direction into a minimal controlled test for the current task.",
+      "inputs": [
+        "Aligned modalities, missingness and quality indicators, individual-modality results and target-use conditions."
+      ],
+      "steps": [
+        "Specify the complementary information, sample coverage and allowed missing-modality cases.",
+        "Compare individual modalities, a simple combination and one candidate fusion mechanism while controlling data and selection budgets.",
+        "Stress-test realistic missingness and noise; revise fusion or remove a modality if gains require unrealistic completeness."
+      ],
+      "outputs": [
+        "Complementarity evidence, a missingness strategy and supported fusion scope."
+      ],
+      "executesTraining": false
+    }
+  },
+  {
+    "id": "candidate-multi-encoder-svr",
+    "kind": "knowledge",
+    "title": "Self-supervised representation learning",
+    "summary": "Learn representations from structural, contextual or consistency relationships in unlabeled data, then test their relevance to the endpoint. Pretraining objectives and transformations should preserve task-relevant information rather than merely lower a proxy loss.",
+    "tags": [
+      "model-candidate",
+      "modeling",
+      "representation",
+      "training",
+      "self-supervision",
+      "pretraining"
+    ],
+    "whenToUse": [
+      "Quality-controlled unlabeled data and a plausible pretraining-relation hypothesis are available, with budget for an independent target-task assessment."
+    ],
+    "limitations": [
+      "Some transformations alter endpoint-relevant information; exposure to evaluation objects during pretraining must be disclosed and handled according to the research objective.",
+      "Larger pretraining datasets or lower proxy losses do not guarantee better downstream generalization."
+    ],
+    "sources": [],
+    "recipe": {
+      "purpose": "Turn the direction into a minimal controlled test for the current task.",
+      "inputs": [
+        "Unlabeled-data scope, pretraining objectives and transformations, target-task splits and compute budget."
+      ],
+      "steps": [
+        "Explain why the self-supervised relation is relevant and audit quality, overlap and whether transformations change task meaning.",
+        "Compare a no-pretraining control with one pretraining objective under matched downstream evaluation and selection budgets.",
+        "Assess labeled-data regimes and the target distribution; revise the objective or stop if only the proxy improves or transfer is harmful."
+      ],
+      "outputs": [
+        "Downstream value of the pretraining objective, data scope and negative-transfer signals."
+      ],
+      "executesTraining": false
+    }
+  },
+  {
+    "id": "candidate-pharmacophore-heterogeneous-graph",
+    "kind": "knowledge",
+    "title": "Multiscale structural inductive biases",
+    "summary": "When local atomic environments miss endpoint-relevant relationships, consider fragment, functional-group or whole-molecule levels. Scale definitions, cross-scale relations and information flow are testable hypotheses without prescribing a network architecture.",
+    "tags": [
+      "model-candidate",
+      "modeling",
+      "representation",
+      "training",
+      "multiscale",
+      "inductive-bias"
+    ],
+    "whenToUse": [
+      "Scale definitions have a plausible basis and stable construction rules, with a specific limitation in the single-scale representation."
+    ],
+    "limitations": [
+      "Manual grouping may erase exceptions or introduce incorrect relations; added capacity can confound the contribution of scale information.",
+      "Interpretable scale names do not automatically make learned relationships mechanistic explanations."
+    ],
+    "sources": [],
+    "recipe": {
+      "purpose": "Turn the direction into a minimal controlled test for the current task.",
+      "inputs": [
+        "Structures and scale-construction rules, a single-scale control, relation definitions and sample coverage."
+      ],
+      "steps": [
+        "Select one additional scale from an error pattern or task hypothesis and specify the relationships it supplies.",
+        "Combine controls matched as closely as practical for capacity and selection budget with scale or relation ablations to assess added structural information, reporting remaining confounding.",
+        "Check construction failures and chemical scope; simplify or stop expansion if the new relations do not consistently account for gains."
+      ],
+      "outputs": [
+        "Incremental contributions of scales and relations, remaining confounding, construction limits and chemical scope."
+      ],
+      "executesTraining": false
+    }
+  },
+  {
+    "id": "candidate-interaction-fingerprint-svr",
+    "kind": "knowledge",
+    "title": "Complex interaction relationships",
+    "summary": "When the interaction environment is relevant to the endpoint, consider contacts, spatial relationships and physicochemical relations between a molecule and its target or environment. The focus is added information, with representation and predictor choices left open.",
+    "tags": [
+      "model-candidate",
+      "modeling",
+      "modality",
+      "representation",
+      "interaction",
+      "structure"
+    ],
+    "whenToUse": [
+      "Plausible complex structures or relational information have sufficient quality and coverage to test an interaction hypothesis."
+    ],
+    "limitations": [
+      "Uncertainty in predicted poses, protonation and structure processing propagates into relational representations; an observed relation does not establish causality.",
+      "Without a reliable interaction environment, these inputs may be less stable than molecule-only information."
+    ],
+    "sources": [],
+    "recipe": {
+      "purpose": "Turn the direction into a minimal controlled test for the current task.",
+      "inputs": [
+        "Molecular and environmental structures, entity mappings, processing rules, quality indicators and a molecule-only control."
+      ],
+      "steps": [
+        "State the error hypothesis for relational information and check entity mapping, structure quality and prediction-time availability.",
+        "Compare molecule-only inputs with added relations, then remove major relation families to assess their contributions.",
+        "Test plausible structural perturbations and failed cases; narrow use or stop when effects rely on fragile poses or coverage bias."
+      ],
+      "outputs": [
+        "Incremental evidence for interaction relations, structural sensitivity and coverage limits."
+      ],
+      "executesTraining": false
+    }
+  },
+  {
+    "id": "candidate-pose-electrostatics-tree-head",
+    "kind": "knowledge",
+    "title": "Physicochemical priors and mechanistic constraints",
+    "summary": "Translate credible symmetry, physical bounds, conditional monotonic relationships or mechanistic knowledge into representation, objective or output constraints. Define where the prior holds before choosing soft guidance or a stricter constraint.",
+    "tags": [
+      "model-candidate",
+      "modeling",
+      "training",
+      "prior",
+      "physics",
+      "constraint"
+    ],
+    "whenToUse": [
+      "An endpoint-relevant prior has a defined scope, exceptions can be identified, and an unconstrained control can be built."
+    ],
+    "limitations": [
+      "Approximate mechanisms or conditional relationships should not become universal hard constraints; incorrect constraints can suppress genuine signals systematically.",
+      "Better agreement with a prior does not establish better accuracy; assess predictive error and constraint violations together."
+    ],
+    "sources": [],
+    "recipe": {
+      "purpose": "Turn the direction into a minimal controlled test for the current task.",
+      "inputs": [
+        "Endpoint definition, prior conditions, possible exceptions, an unconstrained control and a proposed constraint mechanism."
+      ],
+      "steps": [
+        "Express the prior as a testable conditional statement, distinguishing approximations from strict invariants.",
+        "Choose a constraint form according to the reliability of the prior and compare it with an unconstrained control, holding other factors fixed and checking exceptions.",
+        "Assess generalization and constraint errors together; relax, revise or remove constraints when the rule fails or gains come at the cost of systematic bias."
+      ],
+      "outputs": [
+        "Prior applicability, evidence of benefit and conflict, and grounds for choosing constraint strength."
+      ],
+      "executesTraining": false
+    }
+  },
+  {
+    "id": "candidate-structural-active-specialist",
+    "kind": "knowledge",
+    "title": "Heterogeneous domains and expert mechanisms",
+    "summary": "When chemical regions, tasks or assay environments show distinct error patterns, consider combining shared learning with specialization. Establish heterogeneity before deciding whether domain adaptation, reweighting or expert routing is warranted.",
+    "tags": [
+      "model-candidate",
+      "modeling",
+      "training",
+      "heterogeneity",
+      "domain",
+      "experts"
+    ],
+    "whenToUse": [
+      "Domain differences are testable, each domain has enough information for assessment, and routing inputs are available at prediction time."
+    ],
+    "limitations": [
+      "Inference routing cannot depend on the target value or its post hoc partition; small-domain gains may be selection noise.",
+      "Specialization may harm overall performance, rare-domain coverage or generalization to unseen domains."
+    ],
+    "sources": [],
+    "recipe": {
+      "purpose": "Turn the direction into a minimal controlled test for the current task.",
+      "inputs": [
+        "Domain definitions or a heterogeneity hypothesis, domain-level errors, available routing information and a shared-model control."
+      ],
+      "steps": [
+        "Assess whether error differences arise from domain mechanisms, label definitions or sample size, correcting data issues first.",
+        "Compare one specialization mechanism with a shared model, reporting overall, domain-level and rare-case performance.",
+        "Check routing and domain shifts; merge experts, return to shared learning or pause if domain gains are unstable or overall costs are unacceptable."
+      ],
+      "outputs": [
+        "Heterogeneity evidence, shared-versus-specialized tradeoffs and routing scope."
+      ],
+      "executesTraining": false
+    }
+  },
+  {
+    "id": "candidate-licensed-descriptor-multikernel",
+    "kind": "knowledge",
+    "title": "2D structure and physicochemical representations",
+    "summary": "Starting from available molecular structures, choose representations covering endpoint-relevant connectivity, local chemical environments and global physicochemical properties. Fixed and learned representations are both options; compare information coverage, stability and cost rather than prescribing software or predictors.",
+    "tags": [
+      "model-candidate",
+      "modeling",
+      "modality",
+      "representation",
+      "2d",
+      "physicochemical"
+    ],
+    "whenToUse": [
+      "Structures align with labels, and an understandable information baseline is needed or richer modalities require an incremental-value test."
+    ],
+    "limitations": [
+      "2D representations may not distinguish all stereochemical, conformational or environmental effects; structure processing affects feature meaning.",
+      "Higher dimensionality or learned representations do not guarantee improvement; limited data require checks for instability and selection bias."
+    ],
+    "sources": [],
+    "recipe": {
+      "purpose": "Turn the direction into a minimal controlled test for the current task.",
+      "inputs": [
+        "Molecular structures, processing and label rules, the endpoint, sample coverage and a simple baseline."
+      ],
+      "steps": [
+        "Identify plausible local or global information requirements, standardize structure processing and record failed samples.",
+        "Compare one additional information scope under comparable prediction and selection settings without changing preprocessing and all model components at once.",
+        "Inspect errors, stability and cost across chemical regions; retain the simpler option or revise the information hypothesis when the added representation does not support it."
+      ],
+      "outputs": [
+        "Baseline information coverage, incremental representation value and error clues motivating other modalities."
+      ],
+      "executesTraining": false
+    }
+  },
+  {
+    "id": "candidate-external-activity-calibration",
+    "kind": "knowledge",
+    "title": "Multitask and auxiliary supervision",
+    "summary": "Consider joint learning or auxiliary objectives when related endpoints, tasks or labels contain shareable signal. Assess task relationships and label compatibility before choosing sharing and optimization, while keeping the primary task central to evaluation.",
+    "tags": [
+      "model-candidate",
+      "modeling",
+      "training",
+      "supervision",
+      "multitask",
+      "auxiliary"
+    ],
+    "whenToUse": [
+      "Auxiliary labels have clear definitions and origins, a stated relationship to the primary task, and manageable missingness, task imbalance and sample dependence."
+    ],
+    "limitations": [
+      "Related tasks do not guarantee beneficial sharing; scale, noise and gradient conflicts may produce negative transfer.",
+      "Distinguish training-only auxiliary supervision from inputs required at prediction time, and audit evaluation leakage across tasks."
+    ],
+    "sources": [],
+    "recipe": {
+      "purpose": "Turn the direction into a minimal controlled test for the current task.",
+      "inputs": [
+        "Primary and auxiliary label definitions, sample relationships, missingness, task budgets and a single-task control."
+      ],
+      "steps": [
+        "State the expected auxiliary signal and check label definitions, overlap and independent evaluation units.",
+        "Add one auxiliary objective or sharing mechanism against a single-task control, recording effects and costs for each task.",
+        "Adjust sharing or stop when the primary task lacks credible benefit or negative transfer is unacceptable. If added data can explain gains, add a data-matched control and narrow mechanistic attribution rather than dismissing the direction."
+      ],
+      "outputs": [
+        "Incremental evidence for task sharing, negative-transfer conditions and primary-task tradeoffs."
+      ],
+      "executesTraining": false
+    }
+  }
+]

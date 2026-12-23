@@ -1,0 +1,52 @@
+.performance-panel { min-width: 0; padding: 14px 14px 4px; margin: 0; }
+.performance-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.performance-heading h2 { margin: 0; font-size: 15px; letter-spacing: -.01em; }
+.performance-heading > .button { flex-shrink: 0; padding: 5px 9px; font-size: 11px; }
+.performance-empty { border-top: 1px solid #e6ebe8; padding: 16px 0; }
+.performance-empty h3 { font-size: 13px; margin: 0 0 8px; }
+.performance-empty p { color: #66776f; font-size: 12px; line-height: 1.6; margin: 0; }
+.performance-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 9px; margin-bottom: 12px; }
+.performance-controls label { display: grid; gap: 5px; min-width: 0; font-size: 11px; font-weight: 600; color: #38594d; }
+.performance-controls select { box-sizing: border-box; min-width: 0; width: 100%; height: 32px; border: 1px solid #dfe8e3; border-radius: 7px; padding: 5px 24px 5px 8px; font: inherit; font-weight: 400; background-color: #fbfcfa; color: #244e44; text-overflow: ellipsis; }
+.performance-controls select:focus-visible { outline: 2px solid #246f64; outline-offset: 2px; }
+.performance-comparisons, .performance-comparison { min-width: 0; }
+.performance-comparison-heading { display: grid; gap: 3px; margin-bottom: 10px; }
+.performance-protocol { font-size: 11px; color: #324b42; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0; }
+.performance-protocol span { color: #6d7972; }
+.performance-direction { font-size: 10px; color: #68776f; overflow-wrap: anywhere; }
+.performance-unrecorded { padding: 5px 0 12px; }
+.performance-panel .section-note { font-size: 12px; line-height: 1.6; margin: 10px 0; }
+.performance-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 8px; }
+.performance-stats > div { display: grid; gap: 3px; min-width: 0; }
+.performance-stats span { font-size: 10px; color: #68776f; }
+.performance-stats strong { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; color: #244e44; overflow-wrap: anywhere; }
+.performance-legend { display: flex; justify-content: flex-end; gap: 12px; font-size: 10px; color: #5b6e64; }
+.performance-legend span::before { content: ''; display: inline-block; width: 13px; margin-right: 5px; vertical-align: middle; border-top: 2px solid #246f64; }
+.performance-legend .best::before { border-top: 2px dashed #b08941; }
+.performance-chart { display: block; width: 100%; height: 180px; max-height: 180px; overflow: visible; stroke: none; }
+.performance-grid { stroke: #e5ece8; stroke-width: 1; }
+.performance-axis { font-size: 14px; fill: #67786e; font-family: inherit; font-variant-numeric: tabular-nums; }
+.performance-result-line, .performance-best-line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.performance-result-line { stroke: #246f64; }
+.performance-best-line { stroke: #b08941; stroke-dasharray: 5 5; stroke-width: 2.5; }
+.performance-point { cursor: pointer; outline: none; }
+.performance-hit { fill: transparent; }
+.performance-dot { fill: #fff; stroke: #246f64; stroke-width: 2.5; }
+.performance-point:hover .performance-hit, .performance-point:focus .performance-hit { fill: #246f6418; stroke: #246f64; stroke-width: 1; }
+.performance-point:hover .performance-dot, .performance-point:focus .performance-dot { fill: #246f64; }
+.performance-details { border-top: 1px solid #e6ebe8; margin-top: 3px; }
+.performance-details > summary { cursor: pointer; color: #38594d; font-size: 11px; padding: 11px 0; }
+.performance-details > summary > span { color: #7d8c84; margin-left: 6px; }
+.performance-definition { overflow-wrap: anywhere; }
+.performance-details .small-text { font-size: 11px; }
+.performance-table-scroll { overflow-x: auto; }
+.performance-details table { border-collapse: collapse; width: 100%; font-size: 11px; text-align: left; }
+.performance-details th { color: #6d7972; font-weight: 500; white-space: nowrap; }
+.performance-details th, .performance-details td { padding: 9px 7px; border-bottom: 1px solid #edf0ed; }
+.performance-details td { max-width: 180px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.performance-details .button { text-align: left; white-space: normal; font-size: 11px; }
+.performance-details .is-retracted { color: #7f8a84; background: #f8f9f7; }
+@media (max-width: 370px) {
+  .performance-panel { padding-inline: 11px; }
+  .performance-controls { grid-template-columns: minmax(0, 1fr); }
+}

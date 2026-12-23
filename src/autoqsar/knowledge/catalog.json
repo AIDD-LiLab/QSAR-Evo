@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "packId": "autoqsar-priors-v1",
+  "contentVersion": 6,
+  "title": "Prior knowledge",
+  "description": "General guidance on research decisions, information modalities and learning mechanisms.",
+  "items": [
+    {
+      "id": "pin-inputs-and-splits",
+      "kind": "knowledge",
+      "title": "QSAR endpoints and prediction targets",
+      "summary": "Define measurement conditions and intended use before choosing labels, splits and metrics; assess added data on the same target population.",
+      "tags": [
+        "data",
+        "splits",
+        "task-design",
+        "endpoint"
+      ],
+      "whenToUse": [],
+      "limitations": [],
+      "sources": [],
+      "body": "Before pooling activity data or changing the prediction target, specify the endpoint, units, assay system and intended use. If labels conflict for the same molecule, inspect measurement definitions first. Binding, functional response and cellular effects cannot be pooled merely because all are called activity, and IC50 and Ki are not interchangeable.\n\nConvert units when they can be verified. Taking the negative base-10 logarithm of IC50 in mol/L gives pIC50; one unit represents a tenfold concentration change. For compatible measurements with systematic condition differences, consider condition inputs. If conditions are unknown or targets differ, separate tasks or restrict the data instead of averaging away the disagreement. As a unit-conversion example, 100 nM corresponds to pIC50=7, while IC50>10 µM implies pIC50<5: the negative logarithm reverses a censoring bound. These are conversion examples, not experimental measurements.\n\nChoose metrics by the decision. Numerical prediction requires errors on a defined scale. Screening requires a predeclared experimental budget k and activity definition, followed by precision among the top k candidates. Recall measures the fraction of all known actives recovered; enrichment divides precision by the active fraction in the same evaluation library. Overall ROC-AUC does not replace these early-selection measures. Set thresholds and k before evaluation.\n\nAs a hypothetical example, suppose the next round tests a small number of new scaffolds. Compare training on well-defined measurements against adding compatible external measurements, using the same reserved target population and reporting early-selection results and coverage. This is a comparison design, not an assumed improvement.\n\nRetain pooling when label meaning remains clear, the increment supports the intended decision and coverage costs are acceptable. If apparent gains arise only from different evaluation samples or mixed endpoints, stop expanding the pool and correct the task definition. Final-test labels must not select that definition."
+    },
+    {
+      "id": "align-by-identity",
+      "kind": "knowledge",
+      "title": "Sample independence and measurement definitions",
+      "summary": "Resolve conflicts through molecular identity, measurement conditions and independent units; keep evaluation objects fixed when comparing curation rules.",
+      "tags": [
+        "data",
+        "alignment",
+        "leakage",
+        "labels"
+      ],
+      "whenToUse": [],
+      "limitations": [],
+      "sources": [],
+      "body": "When merging sources or investigating unexpectedly high scores, count independent molecules, measurements and assay batches rather than rows alone. Check whether duplicate observations cross training and evaluation boundaries, and whether conflicting labels concentrate in particular sources. Technical replicates are not independent test evidence.\n\nDefine molecular identity through explicit salt, stereochemistry, protonation and standardization rules before aligning labels. Remove confirmed duplicate copies of one measurement. Summarize comparable repeats using a declared rule while retaining their variability; preserve conditions or separate observations when assays differ. Selecting the strongest activity is not a neutral way to resolve disagreement.\n\nMissingness means no measurement; censoring provides a bound. Missing values must not become inactive labels, and censored values must not become exact regression targets at the bound. Candidate approaches include suitable censored-outcome modeling, classification when the bound determines the class, or an explicitly restricted exact-value subset. State the coverage lost by each choice.\n\nHypothetically, one molecule has an “above the measurement limit” record and an exact value. Inspect units, conditions and the original inequality before deciding whether they can be interpreted together. The minimal comparison evaluates two defensible handling rules on the same reserved population, reporting independent sample counts, exclusion reasons and errors. Use the same grouping rules for both.\n\nRetain traceable, leakage-free handling justified by molecular identity and measurement definitions; better scores cannot justify incorrect label semantics. Performance gains require a fair comparison on the same population, not removal of difficult evaluation cases. Pause pooling if label meaning cannot be recovered. Whether entire chemical series need separation remains determined by the future prediction setting."
+    },
+    {
+      "id": "original-anchor-provenance",
+      "kind": "knowledge",
+      "title": "Predictive association and mechanistic explanation",
+      "summary": "Turn explanations into testable questions: inspect correlation and stability, run controlled ablations, and distinguish model reliance from chemical mechanism.",
+      "tags": [
+        "evaluation",
+        "reproduction",
+        "generalization",
+        "interpretation"
+      ],
+      "whenToUse": [],
+      "limitations": [],
+      "sources": [],
+      "body": "When an importance map highlights a fragment, or a new feature improves predictions, first ask what the model relies on and whether that reliance supports the intended use. A fragment can simultaneously identify lipophilicity, chemical series and assay source. High importance does not establish action through a particular biological pathway.\n\nIf an explanation changes substantially across seeds or background samples, inspect stability and correlated features. When descriptors encode similar information, examine meaningful feature groups. Low importance for one feature may mean another supplies the same signal. Permutation can also create implausible combinations, so conclusions remain conditional on the explanation method.\n\nA minimal comparison retrains with the full inputs and with the target feature group removed, keeping samples, splits and selection budgets comparable. Masking an input at inference asks how an existing model responds to missing information; retraining after removal asks whether remaining information can substitute for it. These are different tests, and neither alone demonstrates a mechanism.\n\nHypothetically, almost every molecule carrying a fragment comes from one assay batch. Examine the relationship in other batches and comparable chemical series, and consider a condition-input control. Without such cross-coverage, record that fragment and batch effects cannot be distinguished instead of choosing a cause from the explanation map.\n\nRetain a stable, predictively useful dependence as a diagnostic clue. Narrow the interpretation if it disappears or mainly reflects source differences. Mechanistic conclusions need additional experiments or independent evidence. Report score recalculation, predictive generalization and mechanistic explanation as separate claims."
+    },
+    {
+      "id": "paired-uncertainty",
+      "kind": "knowledge",
+      "title": "Model differences and statistical uncertainty",
+      "summary": "Fix paired evaluation and independent units, separate sampling uncertainty from training variation, and judge increments against practical value.",
+      "tags": [
+        "statistics",
+        "evaluation",
+        "uncertainty",
+        "selection"
+      ],
+      "whenToUse": [],
+      "limitations": [],
+      "sources": [],
+      "body": "When two scores are close, first align labels and both prediction sets by molecule identity. Inspect which objects improve or worsen before discussing an average increment. Different evaluation populations or reports containing only each method's best seed require a corrected comparison first.\n\nFor independent molecules, paired resampling draws the labels and both predictions together and recalculates the metric difference each time. When repeats or chemical series form related groups, resample defensible independent units; crossed grouping may require a different design. Do not obtain narrow intervals by treating related rows, overlapping cross-validation folds or repeated out-of-fold predictions as independent observations.\n\nResampling fixed predictions addresses evaluation-sample variation. Training variation requires repeated fitting on matched splits and paired comparisons. Overlapping training sets make fold results dependent, so ordinary independent-replicate tests are inappropriate. If tuning is required, keep selection inside the training scope; outer evaluation or the final test must not choose the method. For a winner repeatedly selected on the same development set, a fixed-prediction resampling interval omits uncertainty from that selection and is not independent confirmation. Report the scope of attempted alternatives; confirmation requires unselected data or an outer evaluation enclosing the complete selection process.\n\nHypothetically, a new input helps only a few rare series. Inspect prespecified series and the overall difference, with their sample coverage. Favorable subgroups discovered afterward are hypotheses for later evaluation. Adding independent series may supply more relevant evidence than collecting further repeats within one series.\n\nRetain an increment when its practical value justifies its cost and uncertainty supports that decision. An interval crossing zero leaves direction unresolved; it does not establish equivalence. Equivalence requires a predefined meaningful tolerance. With insufficient evidence, retain the simpler option provisionally and seek better evaluation data instead of adding seeds until one wins."
+    },
+    {
+      "id": "validate-proxy-transfer",
+      "kind": "knowledge",
+      "title": "Distribution shift and applicability",
+      "summary": "Choose splits around future chemistry and assays, locate structural or condition shifts, then compare restricted use, added data or condition-aware prediction.",
+      "tags": [
+        "splits",
+        "validation",
+        "generalization",
+        "distribution-shift"
+      ],
+      "whenToUse": [],
+      "limitations": [],
+      "sources": [],
+      "body": "If a model performs well on random splits but deteriorates on a new collection, compare structural coverage, label ranges, assay conditions and missingness. Larger molecules or new series change the inputs; changed responses for the same structures under another assay alter the structure–label relationship. Molecular similarity cannot identify every cause.\n\nFor future analogues of existing series, a deduplicated evaluation from the relevant distribution may fit the task. For new series, consider scaffold or cluster separation; for future experiments, examine a reliable temporal split. Harder does not automatically mean more realistic, and distinct scaffolds do not eliminate all structural relatedness. Explain the split through its intended use.\n\nThe minimal comparison evaluates the current model against one targeted change in a predefined target setting: add target-domain measurements, supply conditions available at prediction time, or restrict use. Keep preprocessing, tuning and early stopping within training. Under nested validation, repeat the complete selection procedure inside each outer training set; outer evaluation assesses the locked procedure.\n\nHypothetically, a solubility model is needed at new pH values. Check for measurements and available pH inputs. Structural coverage is relevant when chemistry changes; when the label relationship changes with pH, reweighting molecules alone is insufficient. Without target-domain labels, shift can be diagnosed but predictive accuracy cannot be confirmed.\n\nRetain changes supported in the target evaluation, reporting coverage and the cost of declining predictions. Similarity, density and uncertainty can flag risk but provide no universal safe threshold; set scope rules using development data. Restrict claims and obtain measurements where evidence is absent instead of treating random-split performance as a transfer guarantee."
+    },
+    {
+      "id": "measure-ensemble-increment",
+      "kind": "knowledge",
+      "title": "Added information and model complementarity",
+      "summary": "Choose potential complements from existing errors, compare individual routes and simple combinations, and assess whether independent gains justify added cost.",
+      "tags": [
+        "modeling",
+        "ablation",
+        "ensemble",
+        "representation"
+      ],
+      "whenToUse": [],
+      "limitations": [],
+      "sources": [],
+      "body": "Before adding features, a modality or another model, locate the molecules and conditions where the baseline fails. Replacing fingerprints with a molecular graph mainly changes representation and inductive bias; target conditions or reliable conformers may distinguish situations missing from the original inputs. State the error the candidate is expected to address.\n\nInspect complementary errors using out-of-fold predictions within development data, rather than prediction correlation alone. Two models may disagree because one is noisier. A weaker standalone model may still correct a specific baseline error. Correlation diagnostics motivate a combination hypothesis but do not replace independent evaluation of that combination.\n\nA minimal comparison includes the existing approach, the new member alone and a simple average or constrained weighting. Complex fusion also needs a simple-combination comparator. Keep evaluation samples and selection budgets comparable, reporting generation failures and missing modalities. If the new route serves only some molecules, assess both common-sample performance and a fallback for the full target population.\n\nChoose weights and members using development data. Stacking requires out-of-fold training predictions: preprocessing, tuning and early stopping used to generate each fold's predictions must exclude that fold's labels. Evaluate the complete combination procedure on a separate holdout or through outer validation. Performance on the predictions used to train the combiner is not a generalization estimate.\n\nHypothetically, a structure model is biased for one molecule group and condition inputs might explain the error. Compare individual routes and a simple combination first. Retain the addition when independent evaluation supports the increment, missing-input cases remain serviceable and costs are acceptable. If no useful gain is resolved, stop increasing fusion complexity and return to information quality or error diagnosis."
+    },
+    {
+      "id": "augmentation-is-conditional",
+      "kind": "knowledge",
+      "title": "Data expansion and label preservation",
+      "summary": "Separate representation augmentation, external measurements and pseudo-labels; verify identity and endpoint preservation before comparing on real held-out observations.",
+      "tags": [
+        "data",
+        "augmentation",
+        "coverage",
+        "supervision"
+      ],
+      "whenToUse": [],
+      "limitations": [],
+      "sources": [],
+      "body": "With few labels or unstable representations, first identify what needs expansion. Multiple valid SMILES are alternative expressions of one molecule, not new experiments. External measurements may add independent chemical coverage. Pseudo-labels are model-generated supervision that inherits the generator's errors. Each requires different validity checks.\n\nIf sequence sensitivity is the problem, consider SMILES enumeration preserving identity and stereochemistry. If target chemistry is missing, seek compatible measurements. Before using pseudo-labels, inspect the generating model against relevant real labels. Fragment deletion, stereocenter changes and arbitrary structural perturbations cannot be assumed to preserve a molecule-level endpoint.\n\nSplit by original molecule and relevant groups before expanding only the permitted training data. Alternative representations of one molecule must not cross into evaluation. Check external records for units, conditions and duplicates, and distinguish generated from measured labels. If unlabeled target-library molecules participate in adaptation, declare the different information setting.\n\nHypothetically, predictions vary across valid SMILES of the same molecule. Compare no augmentation with identity-preserving augmentation on fixed independent evaluation molecules under comparable training budgets. Assess error, representation sensitivity and runtime. If extra optimization steps could explain the benefit, add a no-augmentation control with matched steps. Count any inference-time averaging cost separately.\n\nRetain expansion when label semantics hold, relevant evaluation supports an increment and important coverage remains intact. If gains appear only after removing generation failures, investigate selection bias first. Stop strategies that amplify pseudo-label bias or alter the endpoint. More records do not automatically constitute more independent evidence."
+    },
+    {
+      "id": "version-knowledge-corrections",
+      "kind": "knowledge",
+      "title": "Conditional research knowledge and revision",
+      "summary": "Express experience as conditional decision rules, separate observations from explanations, and revise scope and reopening criteria with controlled evidence.",
+      "tags": [
+        "memory",
+        "correction",
+        "transfer",
+        "provenance"
+      ],
+      "whenToUse": [],
+      "limitations": [],
+      "sources": [],
+      "body": "Before reusing a claim that a method works, compare the current endpoint, chemistry, label quality, input availability and budget with its stated conditions. When those conditions differ, prior experience can nominate a candidate but cannot decide adoption. Useful experience identifies the observable problem the method was intended to solve.\n\nSeparate three layers. An observation describes a change under a particular comparison. An explanation proposes a cause. A recommendation states when another trial is justified. Repeated citation must not turn one controlled comparison into a rule that a model class always wins. Without an actual experiment, label the statement as an untested hypothesis.\n\nA minimal transfer check retains the current baseline and adds one change suggested by the rule under the current evaluation definition. Check prerequisites first: skip the recommendation when they do not hold, and seek discriminating evidence when they hold but the increment is unstable. Keep selection in development data; do not repeatedly rewrite rules in response to final evaluation.\n\nConsider a hypothetical recommendation: when assay conditions are recorded and heterogeneous, try condition inputs. A new task lacking those records must not fill them with guesses. With reliable records, compare inputs with and without conditions and inspect performance across conditions. The example explains how to transfer a rule; it does not claim the intervention has worked.\n\nNew evidence should preserve the original observation while revising its scope. If benefit is supported only within one assay setting, narrow the recommendation. Corrected implementation or new data may justify reopening. Keep concrete experiments in the current research record; shared knowledge should contain general conditions, decision branches and limitations, without turning unverified recommendations into universal claims."
+    },
+    {
+      "id": "declare-reproduction-mode",
+      "kind": "knowledge",
+      "title": "Recalculation, model inference and retraining",
+      "summary": "Check score recalculation, new-molecule inference and retraining separately; locate the first disagreement before judging the scientific claim.",
+      "tags": [
+        "reproduction",
+        "transfer",
+        "environment",
+        "deployment"
+      ],
+      "whenToUse": [],
+      "limitations": [],
+      "sources": [],
+      "body": "When taking over a model or moving environments, specify the capability to recover: recalculating metrics from predictions, applying fixed parameters to new molecules, or retraining from raw data. These need different artifacts. Saved predictions can reproduce a score without establishing a working new-input path.\n\nFirst align labels and predictions by molecular identity and verify units, exclusions and metric implementation. If recalculation disagrees, inspect alignment and evaluation definitions. Then check that structure processing, feature order, fitted transformations, model parameters and output mapping form a complete inference path. Cached features do not demonstrate feature generation for new molecules.\n\nA minimal inference check starts from a small set of raw structures, regenerates features and compares with saved reference predictions. Include relevant salts, stereochemistry or missing inputs. Compare intermediate artifacts to locate the first divergence. Define acceptable numerical differences from the intended use; similar average scores can conceal opposite molecule-level behavior.\n\nHypothetically, an old score can be recalculated but features cannot be generated for a new structure. Record that metric checking passed while the inference path is incomplete, then restore that stage. Retraining requires a separate check with fixed data, splits and selection procedure, recorded randomness and relevant error comparisons. Different platforms need not produce bitwise-identical results.\n\nClaim only the capability demonstrated at each level. If inference works but retraining is unstable, retain the usable model and investigate training variation. Missing inputs or dependencies limit reproduction claims. Computational disagreement calls for technical diagnosis; computational agreement still needs independent target data to support generalization."
+    },
+    {
+      "id": "batch-independent-inference",
+      "kind": "knowledge",
+      "title": "Prediction pipelines and information boundaries",
+      "summary": "Probe prediction dependence with single, mixed, reordered and missing-input cases; freeze fitted processing and distinguish individual inference from batch adaptation.",
+      "tags": [
+        "inference",
+        "calibration",
+        "leakage",
+        "deployment"
+      ],
+      "whenToUse": [],
+      "limitations": [],
+      "sources": [],
+      "body": "If the same molecule receives different predictions alone and in a batch, or outputs become misaligned after reordering, inspect the pipeline before tuning the model. Feature order, scaling, imputation, category encoding, calibration and output mapping all contribute to model behavior.\n\nOrdinary molecule-wise inference should reuse fitted training transformations, disable training-specific randomness and preserve identity mapping. Replace per-batch refitting of a scaler with saved parameters. If stochastic inference is intentional, compare distributions under a predefined repetition scheme. Inspect fixed molecule-wise chemical rules separately from transformations estimated from data.\n\nThe minimal check predicts the same molecules individually, in mixed batches, reordered and in chunks, then realigns outputs by identity. Include missing modalities and unprocessable structures to verify explicit failure, fallback or rejection rules. Choose numerical tolerances according to precision and intended use; bitwise agreement across all hardware is unnecessary.\n\nHypothetically, adding an extreme molecule changes predictions for the other batch members. If current-batch scaling caused the change, repair it and repeat the comparison. A method deliberately adapting to the complete unlabeled target batch needs a separate declaration: availability and composition of that batch are part of its input assumptions.\n\nRetain a pipeline when it respects its declared information boundaries, handles missingness consistently and has explainable differences. If unrelated samples or evaluation labels still influence ordinary predictions, stop release and locate the dependency. Calibration must not use current-test labels. These checks establish pipeline consistency, while accuracy on new chemistry requires separate evaluation."
+    },
+    {
+      "id": "verify-environment-now",
+      "kind": "knowledge",
+      "title": "Research budgets and discriminating experiments",
+      "summary": "Choose a small experiment that distinguishes current explanations before scaling; separate input feasibility, training behavior and scientific increments.",
+      "tags": [
+        "planning",
+        "environment",
+        "cost",
+        "modeling"
+      ],
+      "whenToUse": [],
+      "limitations": [],
+      "sources": [],
+      "body": "Before committing to a long training run, phrase the bottleneck as a testable question: do inputs cover the target molecules, are labels heterogeneous, is the model overfitting, or is new information unused? Without such a question, more models and search rounds increase candidates without necessarily improving the decision.\n\nFrequent input-generation failures call for a representative coverage, failure and cost check. High training error calls for checks of alignment, objectives and optimization. Good training performance with poor development performance instead motivates regularization, capacity or distribution diagnostics. These observations suggest different experiments without prescribing a feature–algorithm pairing.\n\nA minimal experiment retains the baseline and changes one factor that can distinguish explanations. Record samples, budget, expected observations and stopping conditions. Small samples should include important series, label ranges and missingness patterns; conclusions remain limited to that coverage. A tiny fitting check validates the computational path, not large-scale generalization.\n\nHypothetically, expensive conformer inputs might address an error pattern, but generation often fails. First examine quality, runtime and whether failures concentrate in certain structures. If coverage is acceptable, compare base and added inputs on common samples while assessing a fallback for the full population. A failed generation command means the implementation is not ready, not that the scientific hypothesis is false.\n\nScale to the agreed evaluation when feasibility passes, training behavior is credible and initial evidence justifies continuing. Include feature generation, licensing, training, inference and maintenance in the budget. Stop expansion when coverage or cost fails the intended use. If the increment remains unresolved, record insufficient evidence and choose a more informative next check. The budget is a ceiling, not a target number of rounds. After repeated selection on one development set with only tiny gains, pause new candidates and summarize attempts, costs and selection exposure; do not peek at final-test labels to decide whether to continue. Lock the procedure and treat independent confirmation as a separately authorized assessment with automatic iteration disabled first. Without independent data, report development-only evidence."
+    },
+    {
+      "id": "conditional-closed-directions",
+      "kind": "knowledge",
+      "title": "Negative results and failure attribution",
+      "summary": "Separate technical failure, inadequate optimization and a valid comparison with no increment; pause within the evidence's scope and define reopening conditions.",
+      "tags": [
+        "failure",
+        "closed-direction",
+        "diagnostics",
+        "memory"
+      ],
+      "whenToUse": [],
+      "limitations": [],
+      "sources": [],
+      "body": "When a candidate does not improve results, classify the outcome first: an incomplete command, input or label misalignment, inadequate training, or a credible comparison showing no increment. The first three require repair or an incomplete status; they do not refute a feature hypothesis or model family.\n\nA valid negative result requires the same target population, compatible labels, correct information boundaries and comparable selection budgets. Check whether difficult samples were removed differently and whether the new information actually reached the model. If optimization issues remain unresolved, allocate a bounded diagnostic effort rather than attributing every null result indefinitely to insufficient tuning.\n\nA minimal comparison retains the baseline and candidate and examines paired differences and the effects the evidence can resolve. A wide interval indicates insufficient evidence. A sufficiently precise comparison excluding a prespecified useful increment can support stopping the current configuration. Aggregate metrics may hide small-group benefits, but favorable subgroups discovered afterward require fresh independent evaluation.\n\nHypothetically, 3D inputs provide no increment. With poor conformers, the conclusion applies to the current input-generation approach. With reliable conformers, credible training and relevant target evaluation, the negative result is stronger. New high-quality measurements or corrected implementation can justify reopening; renaming the method or drawing a favorable seed does not.\n\nA stopping record states tested conditions, the benefit range excluded, remaining uncertainty and reopening triggers. Retain the simpler approach and pause an expensive branch when justified. “Not worth continuing under these conditions” is more accurate than permanently rejecting a method class. Absence of statistical significance must not be reported as demonstrated equivalence."
+    },
+    {
+      "id": "candidate-feature-representations",
+      "kind": "knowledge",
+      "title": "Features and inputs: representations and modalities",
+      "summary": "Consider 2D structure, learned representations, 3D geometry and task context together. Check prediction-time availability and label quality, then select a few representations by the observed errors and test their incremental value.",
+      "tags": [
+        "model-candidate",
+        "modeling",
+        "features",
+        "representation",
+        "modality"
+      ],
+      "whenToUse": [
+        "Starting a task or suspecting that current inputs miss distinctions relevant to the endpoint.",
+        "Before implementing features, deciding whether to add information, change representation or address data quality first."
+      ],
+      "limitations": [
+        "Check input definitions, generation conditions and prediction-time availability; include missing or failed inputs in the evaluation scope.",
+        "Representation selection uses development data; the best result from repeated attempts needs independent confirmation.",
+        "Audit pretraining exposure, within-task label leakage and information newly available at prediction separately."
+      ],
+      "sources": [],
+      "recipe": {
+        "purpose": "Establish available information before choosing representations. Test feature increments with a minimal comparison without binding them to one predictor.",
+        "outputs": [
+          "A categorized feature inventory with availability, coverage, cost, selection rationale and results from a minimal controlled comparison."
+        ],
+        "executesTraining": false,
+        "inputs": [
+          "2D structure and physicochemical properties | Morgan/ECFP-style fingerprints, substructure counts and descriptors such as molecular weight, lipophilicity and polar surface area; check structure, salt, stereochemistry and duplicate handling.",
+          "Learned representations and pretrained embeddings | Atom/bond graphs, SMILES, multiscale representations or encoder vectors; check versions, input mappings and pretraining exposure.",
+          "3D geometry and conformers | Coordinates, distances, angles, shape, electrostatics or conformer sets; check protonation, tautomerism, geometry quality and failure coverage.",
+          "Task context and interactions | Targets, assay conditions, environment and contact/interaction representations; check prediction-time availability and structural or pose evidence."
+        ],
+        "steps": [
+          "Inventory inputs, coverage and cost; use current errors to state one information or representation hypothesis.",
+          "Select one candidate group and compatible approaches; predefine missing-input handling and comparators.",
+          "Make paired comparisons on the same samples; fit processing within training folds and inspect target chemical regions.",
+          "Retain or stop by incremental value, stability and cost; confirm conclusions outside the selection data."
+        ]
+      },
+      "body": "Start with what the predictor will actually receive: complete structures, known conditions, reproducible conformers and coverage for each input. Fingerprints, graphs and SMILES may express the same structure with different learning biases; another representation need not add independent information. Specify which errors an input might address before checking model compatibility, without prescribing a fixed pairing.\n\nFor example, with few labels and inconsistent repeat measurements, check units, assay conditions and duplicate records before comparing feasible 2D representations or frozen embeddings. If gains appear only in training while validation differences vary across sample groups, investigate noise, coverage and overfitting. These signals determine whether richer representations are warranted; there is no universal sample-count cutoff, and simpler representations need not win.\n\nIf predictions work within familiar series but fail on new scaffolds, inspect training-set similarity, descriptor ranges and assay sources. Compare a few representations under scaffold, cluster or temporal splits suited to the intended use. Graphs or pretrained embeddings are candidates, not guarantees of extrapolation. Shared failures in unfamiliar regions suggest checking information and coverage gaps before expanding implementation.\n\nFor example, if 3D information seems relevant but credible conformers exist only for some molecules, compare base inputs and added geometry on those same molecules. Also assess the missing-input or fallback policy across the full target population. Better scores after removing generation failures do not establish a geometry benefit. Target, assay and interaction inputs must be available at prediction; docking poses need a defensible basis.\n\nKeep labels, splits, evaluation molecules and search budgets comparable, changing one representation group at a time. If input compatibility requires a different model, identify the comparison as a whole-pipeline comparison. Fit imputation, scaling, dimension reduction, feature selection and task-specific learned representations within each training fold. Audit pretrained encoder versions and data exposure separately, and distinguish frozen representations from task-specific fine-tuning.\n\nRetain additions with useful paired improvements, acceptable coverage, stability and acquisition cost. Pause expansion when gains remain unclear, require unavailable inputs or appear only after excluding difficult samples. Repeatedly selecting representations against development results introduces selection bias. Confirm conclusions on data excluded from selection, or use an outer evaluation that encloses the complete selection process."
+    },
+    {
+      "id": "candidate-model-families",
+      "kind": "knowledge",
+      "title": "Model families: optional models by category",
+      "summary": "Shortlist models from linear, neighbor/kernel, tree and neural families. Check labels, inputs and training–validation error patterns before deciding whether a family change improves use-relevant performance, stability and cost.",
+      "tags": [
+        "model-candidate",
+        "modeling",
+        "model-family",
+        "predictor"
+      ],
+      "whenToUse": [
+        "Establishing a baseline or distinguishing model capacity, insufficient inputs and a changing validation setting.",
+        "Before implementing more models, identifying justified candidates and a fair comparison."
+      ],
+      "limitations": [
+        "Model names are neither rankings nor installed components; check input support, dependencies, licensing and resources.",
+        "A training–validation gap is a diagnostic clue, not proof that separates overfitting, shift and label problems.",
+        "Model, threshold and calibration selection are development activities; reserve a final evaluation outside selection."
+      ],
+      "sources": [],
+      "recipe": {
+        "purpose": "Organize candidates by family and compare a few concrete models with compatible features and budgets, without prescribing fixed pairings.",
+        "outputs": [
+          "A model shortlist recording family, optional model, required input, selection rationale, budget and controlled-comparison results."
+        ],
+        "executesTraining": false,
+        "inputs": [
+          "Linear and generalized linear | Ridge, Elastic Net, PLS regression and logistic regression; inspect linear assumptions, regularization and residual patterns.",
+          "Neighbor and kernel | kNN, SVR/SVC, kernel ridge and Gaussian processes; inspect distances/kernels, scaling, neighbor coverage and computational cost.",
+          "Trees and boosting | Random forests, Extra Trees and gradient boosting, including XGBoost, LightGBM and CatBoost implementations; check capacity, sparse inputs and missing-value support.",
+          "Neural and structured | MLPs, message-passing GNNs, Transformers and 3D equivariant networks; check vector, graph, sequence or geometry inputs, optimization and resources."
+        ],
+        "steps": [
+          "Define outputs, use, references and splits; inspect labels and training–validation errors.",
+          "Shortlist compatible candidates by a testable bottleneck; record features, family and learning mechanism separately.",
+          "Fix comparison samples and search budgets; inspect paired performance, subgroups, calibration needs and cost.",
+          "Retain supported directions or stop expanding the search; confirm final performance outside selection."
+        ]
+      },
+      "body": "Define whether the output is a continuous value, class, ranking or interpretable probability, then check label scale, independent samples, future targets and input format. Linear, neighbor/kernel, tree and neural families offer different fitting capabilities and costs. Shortlist a few justified representatives. Decide models, features and training mechanisms separately, then check compatibility. Training-mean or class-frequency references help establish whether a pipeline learns useful signal.\n\nFor example, with few independent, noisy labels and low training but high validation error, inspect duplicate leakage, assay differences and chemical coverage before comparing regularized or capacity-limited candidates. Retain tighter constraints if validation becomes more stable; reconsider if useful signal is lost. There is no universal sample-count threshold for model choice. Simpler models need not win, and distribution shift can also create the gap.\n\nAlternatively, both training and validation may be poor. First check units, missing-input handling, feature generation, optimization and label consistency; extra capacity need not repair these problems. If residuals still show reproducible nonlinear or interaction patterns, compare a more flexible family. Stop adding capacity when only training fit improves. Expand the direction when target validation improves while remaining stable.\n\nAn advantage within familiar series does not establish performance on new scaffolds. Inspect errors by similarity, scaffold or source under use-relevant splits. Neighbor methods need meaningful distances, kernels need appropriate similarity assumptions, and structured models still need coverage and reliable inputs. Hold representations fixed where compatible. When changing input and model together is necessary, interpret the result as a pipeline difference rather than an algorithm-only comparison.\n\nFor screening, examine hits and missed actives at the intended experimental budget, rather than selecting solely by overall accuracy or ROC-AUC. If probabilities guide thresholds or resources, check whether they agree with observed frequencies. Fit calibration using held-out development predictions or out-of-fold predictions, where each sample is predicted by a base pipeline fitted without it. Evaluate calibrated quality separately; final-test labels do not select thresholds.\n\nUse the same evaluation molecules, prespecified metrics and comparable search budgets; fit imputation, scaling and feature selection within training folds. Compare paired errors, training variation, prediction failures and cost. Retain candidates supported for the target use, and record uncertainty when evidence cannot distinguish them. Repeatedly picking development winners also overfits: use untouched confirmation data, or an outer evaluation enclosing all selection."
+    },
+    {
+      "id": "candidate-learning-mechanisms",
+      "kind": "knowledge",
+      "title": "Training and fusion: mechanisms by bottleneck",
+      "summary": "Select transfer, training constraints, fusion or domain adaptation from evidence of overfitting, label scarcity, complementarity or target-domain failure. Specify the evidence needed and compare single streams and simple alternatives before adding complexity.",
+      "tags": [
+        "model-candidate",
+        "modeling",
+        "training",
+        "fusion"
+      ],
+      "whenToUse": [
+        "A comparable baseline exists and an extra objective, auxiliary dataset or combination mechanism is being considered.",
+        "Checking a mechanism's prerequisites, expected increment and stopping conditions before implementation."
+      ],
+      "limitations": [
+        "Mechanisms can cause negative transfer; more data, parameters or branches do not establish effectiveness.",
+        "Extra data, input coverage, sample filtering and search budgets can explain gains and must be recorded.",
+        "Out-of-fold predictions avoid feeding in-sample base-model fits to a combiner, but do not remove bias from repeated development selection."
+      ],
+      "sources": [],
+      "recipe": {
+        "purpose": "Treat learning mechanisms as optional improvement dimensions. Introduce them from diagnosed error bottlenecks while retaining a simpler comparator.",
+        "executesTraining": false,
+        "inputs": [
+          "Label and representation transfer | Frozen encoders, partial/full fine-tuning, self-supervision, multitask or auxiliary supervision; check pretraining exposure, task semantics and data relevance.",
+          "Capacity and training constraints | Regularization, early stopping, sample/class weighting, hierarchical or multiscale learning, physicochemical constraints and augmentation; check error evidence and label preservation.",
+          "Information fusion and ensembles | Feature fusion, gating/attention, prediction averaging or weighting, stacking and missing-modality training; check paired increments and missing-input behavior.",
+          "Heterogeneity and distribution transfer | Conditioning, domain reweighting, shared representations with task branches, mixtures of experts or domain adaptation; check group evidence, target domains and routing information."
+        ],
+        "steps": [
+          "State one bottleneck from errors and list the mechanism's data, input and compute prerequisites.",
+          "Define a minimal comparison of baseline, simple alternative and proposed mechanism, with stopping conditions.",
+          "Compare paired increments and missing-input behavior; separate combination or calibration fitting from outer evaluation.",
+          "Retain or stop by value, stability and cost; record the search and supported scope."
+        ],
+        "outputs": [
+          "A mechanism decision record: bottleneck, prerequisites, comparators, increment, cost, supported scope and retain/stop conditions."
+        ]
+      },
+      "body": "Replace a wish for a more advanced method with a checkable bottleneck: strong training fit but unstable validation, missing task-relevant information, inputs correcting different errors, or failure in a target domain. Inspect labels, prediction-time inputs and the baseline pipeline before selecting a mechanism. Change one main factor and state which samples or metric should improve, and what result would stop that direction.\n\nFor example, with scarce, noisy labels and a relevant pretrained encoder, compare freezing the encoder while adapting the prediction head against partial or full fine-tuning. If fine-tuning improves only training fit and worsens new-scaffold validation, retain frozen or restricted adaptation candidates. A frozen representation unsuitable for the endpoint is not justified by cheap computation. Match data and search budgets; check input compatibility, task relevance and pretraining exposure.\n\nOverfitting clues motivate testing regularization or early stopping. Poor training and validation warrant checking information, labels and optimization before relaxing constraints. Augmentation must preserve endpoint meaning; alternative encodings of one molecule do not add independent labels. Multitask learning requires related, well-defined tasks. Domain adaptation or expert routing requires target-domain evidence and prediction-time conditions; extra branches cannot replace these prerequisites.\n\nFor example, if two input streams have different strengths, compare each stream, a simple combination and proposed fusion on the same comparable samples. Prediction disagreement alone is not complementarity: check whether the combination repairs existing errors. Gains obtained by keeping only easier complete-input samples do not establish fusion value. Evaluate realistic missingness and fallbacks across target samples before adding fusion complexity to exploit supported gains or a testable interaction.\n\nLearned weights, gates and calibration also need independent evaluation. Train stacking combiners on out-of-fold development predictions; base-pipeline preprocessing and tuning must exclude that fold's labels, respecting group or time constraints. Fit probability calibration on held-out or out-of-fold predictions from base models that did not fit those samples. Evaluate the fitted combiner or calibrator on outer or independent data, not its own fitting labels.\n\nRetain mechanisms when target-evaluation gains, training stability and added data or inference cost support them. Pause for negative transfer, missing-input failure or gains that do not persist. Frozen candidates and simple combinations are comparators, not universal winners. Even with out-of-fold predictions, repeated development selection introduces bias. Record attempts, bound the search and confirm conclusions on unselected data or through an outer evaluation enclosing the complete selection process."
+    }
+  ]
+}

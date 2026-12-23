@@ -1,0 +1,47 @@
+- id: agent-presets
+  disabled: true
+# A separate app entry avoids the CLI's late injection of its shipped presets.
+- id: ui-agent-preset
+  disabled: true
+- id: ui-settings-plugins
+  disabled: true
+
+# No model is preselected. The composition needs a default selection, so it names one that no provider offers: the
+# chat then asks the person to select a model, and research starts only after they add a connection and pick its model.
+- id: agent-default-model
+  config:
+    provider: unconfigured
+    model: select-a-model
+
+# The runtime's ready-made vendor connection is switched off: the model list holds only connections the person adds.
+- id: llm-deepseek
+  disabled: true
+
+# One search provider is named so the web seam never has to choose between two usable ones. The router
+# (src/autoqsar/web-search-plugin.js) sends a query through the OpenAI account when that is the saved connection and
+# signed in, and otherwise to the search-API provider that stays mounted below it.
+- id: web
+  config:
+    searchProvider: autoqsar-search
+
+- insert:
+    - id: autoqsar-authorization
+      name: '@deepseek-ai/dsh-authorization'
+    - id: autoqsar-composition
+      name: AUTOQSAR_COMPOSITION_PLUGIN
+      config:
+        default: autoqsar-evo
+        includeUserRoot: false
+        roots:
+          - path: AUTOQSAR_COMPOSITION_ROOT
+            trust: system
+    - id: autoqsar-desktop
+      name: AUTOQSAR_DESKTOP_PLUGIN
+    - id: autoqsar-capture
+      name: AUTOQSAR_CAPTURE_PLUGIN
+    # web_fetch needs a fetch provider; this one refuses private, local and internal destinations (see web-fetch-plugin.js).
+    - id: autoqsar-web-fetch
+      name: AUTOQSAR_WEB_FETCH_PLUGIN
+    # web_search follows the Settings connection: the OpenAI account when chosen and signed in, otherwise the search API.
+    - id: autoqsar-web-search
+      name: AUTOQSAR_WEB_SEARCH_PLUGIN

@@ -1,0 +1,22 @@
+{
+  "repository": "https://github.com/deepchem/deepchem",
+  "commit": "108af2176a5f876c2df1df922baadb02d647c826",
+  "data_url": "https://raw.githubusercontent.com/deepchem/deepchem/108af2176a5f876c2df1df922baadb02d647c826/datasets/delaney-processed.csv",
+  "license_url": "https://raw.githubusercontent.com/deepchem/deepchem/1b60540979cc7b19b59df7555e6eafa30fbd8a2d/LICENSE",
+  "sha256": "8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189",
+  "retrieved": "2026-10-02",
+  "dataset": "Delaney ESOL / DeepChem processed public dataset",
+  "original_publication": "John S. Delaney (2004), ESOL: Estimating Aqueous Solubility Directly from Molecular Structure, DOI:10.1021/ci034243x",
+  "upstream_records": 1128,
+  "unique_smiles": 1123,
+  "subset_records": 96,
+  "train_count": 72,
+  "test_count": 24,
+  "selection": "Keep first source row per exact trimmed SMILES. Sort distinct molecules by SHA256(\"autoqsar-esol-subset-v1\\0\" + SMILES), take first 96; re-sort by SHA256(\"autoqsar-esol-split-v1\\0\" + SMILES), first 72 train and remaining 24 test. \\0 denotes one NUL byte. Neither selection nor splitting uses target values.",
+  "duplicate_policy": "Exact SMILES duplicates retain their first original row; no target-based filtering, chemical canonicalization or scaffold split.",
+  "excluded_columns": [
+    "ESOL predicted log solubility in mols per litre",
+    "Minimum Degree"
+  ],
+  "subset_sha256": "993e00246cefbf682388e487e3cfebdb5d1edb031240cbf8712f432049b0c801"
+}

@@ -1,0 +1,73 @@
+name: Build desktop packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach the packages to (created if it does not exist)
+        required: true
+        default: v0.4.2
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: windows-x64, os: windows-2022, script: 'dist:win' }
+          - { name: mac-arm64, os: macos-15, script: 'dist:mac:arm64' }
+          - { name: mac-x64, os: macos-15-intel, script: 'dist:mac:x64' }
+          - { name: linux-x64, os: ubuntu-22.04, script: 'dist:linux' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Boot smoke test (starts the full runtime without model calls)
+        run: npm run smoke:autoqsar
+      - name: Regression tests (reported, not blocking)
+        continue-on-error: true
+        run: npm test
+      - name: Package
+        run: npm run ${{ matrix.script }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          if-no-files-found: error
+          path: |
+            dist/*.exe
+            dist/*.zip
+            dist/*.dmg
+            dist/*.AppImage
+            dist/*.deb
+
+  publish:
+    name: attach to release
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: packages
+          merge-multiple: true
+      - name: Upload to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          ls -la packages
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "QSAR-Evo Desktop $TAG" --notes "Desktop packages for Windows, macOS and Linux."
+          gh release upload "$TAG" packages/* --repo "$GITHUB_REPOSITORY" --clobber

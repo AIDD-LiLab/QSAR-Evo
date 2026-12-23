@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>QSAR-Evo</title>
+  <link rel="icon" href="/autoqsar/icon.png" type="image/png">
+  <link rel="stylesheet" href="/autoqsar/styles.css">
+  <link rel="stylesheet" href="/autoqsar/performance.css">
+  <link rel="stylesheet" href="/autoqsar/research-graph.css">
+  <link rel="stylesheet" href="/autoqsar/agents.css">
+  <script src="/autoqsar/app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#chat" aria-label="QSAR-Evo">
+        <img class="brand-icon" src="/autoqsar/icon.png" alt="" width="36" height="36">
+        <span>QSAR-Evo<span class="brand-sub" data-i18n="brandDescriptor">Multi-agent research</span></span>
+      </a>
+      <div class="nav-label" data-i18n="workspace">QSAR workspace</div>
+      <nav id="navigation" aria-label="Main navigation"></nav>
+      <div class="sidebar-footer">
+        <label class="language-picker"><span data-i18n="language">Interface language</span><select id="language-select"><option value="en">English</option><option value="zh">中文</option></select></label>
+      </div>
+    </aside>
+    <div class="workspace-shell">
+      <header id="workspace-topbar" class="topbar">
+        <div class="project-picker">
+          <div class="project-control">
+            <svg class="project-control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7Z"/><path d="M3 8h18"/></svg>
+            <label for="project-select" data-i18n="currentProject">Current project</label>
+            <select id="project-select" aria-label="Current research project" aria-describedby="project-sync-status"></select>
+            <svg class="project-control-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg>
+          </div>
+          <span id="project-sync-status" class="project-sync-status" role="status" aria-live="polite" aria-atomic="true" hidden></span>
+        </div>
+        <div class="topbar-actions">
+          <button class="button quiet" id="project-settings" data-action="project-settings" hidden>Project metrics</button>
+          <button class="button project-create" id="connect-project" data-action="project-new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="createProject">New project</span></button>
+          <button class="icon-button" id="refresh" data-action="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6.1 7A7 7 0 0 1 18 5.8L20 8M4 16l2 2.2A7 7 0 0 0 17.9 17"/></svg></button>
+        </div>
+      </header>
+      <main id="main-content" tabindex="-1">
+        <div id="safe-mode-banner" class="safe-mode-banner" role="status" hidden></div>
+        <div id="trace-status-banner" class="safe-mode-banner" role="alert" hidden></div>
+        <div id="recorder-status-banner" class="safe-mode-banner" role="alert" hidden></div>
+        <section id="content" class="content"><div class="initial-loading" role="status">QSAR-Evo…</div></section>
+        <section id="chat-panel" class="chat-panel" hidden>
+          <div id="chat-automation" class="chat-automation" role="region" aria-labelledby="chat-automation-title" hidden>
+            <svg class="chat-automation-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6.1 7A7 7 0 0 1 18 5.8L20 8M4 16l2 2.2A7 7 0 0 0 17.9 17"/></svg>
+            <div class="chat-automation-copy"><strong id="chat-automation-title" data-i18n="chatAutomationTitle">Improve your QSAR models</strong><p id="chat-automation-description" data-i18n="chatAutomationDescription">Confirm a goal and limits, then run experiments and independent evaluations automatically.</p></div>
+            <button class="button auto-iterate" id="auto-iterate" data-action="loop-open" data-state="off" aria-haspopup="dialog" aria-describedby="chat-automation-description" hidden><span class="auto-iterate-dot" aria-hidden="true"></span><span id="auto-iterate-label" aria-live="polite">Auto-iterate</span></button>
+          </div>
+          <iframe id="harness-frame" title="QSAR-Evo research chat" allow="clipboard-read; clipboard-write" referrerpolicy="same-origin"></iframe>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top"><div><span id="dialog-kicker" class="eyebrow"></span><h2 id="dialog-title"></h2></div><button class="icon-button" data-action="close-dialog" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div id="dialog-body" class="dialog-body"></div>
+  </dialog>
+</body>
+</html>
